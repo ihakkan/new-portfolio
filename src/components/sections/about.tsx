@@ -27,14 +27,16 @@ export default function About() {
             </h2>
             <div className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-                Hello! I'm Hakkan, a full-stack developer and UI/UX enthusiast with a passion for building things that live on the internet. My journey into code began with a fascination for how digital experiences are crafted, which quickly evolved into a mission to create intuitive, beautiful, and futuristic interfaces.
+              I'm a B.Tech CSE student who loves building web applications that are not only creative but also scalable and secure. I have a solid understanding of Data Structures, Algorithms, and Object-Oriented Programming, and I enjoy working on both frontend and backend development using technologies like HTML, CSS, JavaScript, React.js, Next.js, Node.js, and Python.
               </p>
               <p>
-                I thrive at the intersection of design and development, translating complex problems into elegant solutions. Whether it's architecting a scalable backend or designing a pixel-perfect front-end, I'm driven by the challenge of creating software that is not only functional but also a joy to use.
+              I've also worked with databases such as MongoDB and Redis, and I'm comfortable working in Agile environments where I take part in analysis, coding, testing, and deployment. My projects show my skills in AI/ML integration, UI/UX design, and performance optimization. I enjoy solving problems, leading teams when needed, and learning new technologies to create impactful user experiences.
               </p>
             </div>
-             <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground group">
-                Download Resume <DownloadCloud className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+             <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground group">
+                <a href="/Hakkan_Parbej_Shah_Resume.pdf" download>
+                  Download Resume <DownloadCloud className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                </a>
             </Button>
           </div>
           <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto">

@@ -1,10 +1,12 @@
-import { Github, Linkedin, Twitter, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench } from 'lucide-react';
+import { Github, Linkedin, Twitter, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, GraduationCap, Award, Languages } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
 export const NAV_LINKS = [
   { name: 'About', href: '#about' },
+  { name: 'Education', href: '#education'},
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -35,42 +37,42 @@ export const SKILL_CATEGORIES = [
   {
     title: 'Backend',
     icon: Server,
-    skills: ['Node.js', 'Express.js', 'Python', 'Flask', 'Genkit'],
+    skills: ['Node.js', 'Express.js', 'Next.js', 'Python', 'Flask', 'Genkit'],
   },
   {
     title: 'Database & APIs',
     icon: Database,
-    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase', 'REST APIs', 'GraphQL'],
+    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase', 'Supabase', 'Redis', 'REST APIs', 'GraphQL'],
   },
   {
     title: 'Programming',
     icon: Puzzle,
-    skills: ['C++', 'Java', 'Python', 'Data Structures & Algorithms', 'OOP'],
+    skills: ['Java', 'C', 'Python', 'Data Structures & Algorithms', 'Object-Oriented Programming (OOP)'],
   },
   {
-    title: 'AI & Vibecoding Tools',
+    title: 'AI/ML',
     icon: BrainCircuit,
-    skills: ['Gemini', 'LangChain', 'Hugging Face', 'TensorFlow', 'PyTorch'],
+    skills: ['Gemini', 'OpenAI', 'LangChain', 'Hugging Face', 'ML Concepts (LLM)'],
   },
   {
-    title: 'DevOps Practices',
+    title: 'Development Practices',
     icon: Wrench,
-    skills: ['CI/CD', 'Unit Testing', 'Agile Methodologies', 'Scalability', 'Security Best Practices'],
+    skills: ['Agile Development', 'CI/CD', 'Documentation', 'Testing', 'Scalability', 'Security'],
   },
   {
     title: 'Tools & Platforms',
     icon: Terminal,
-    skills: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman', 'Figma'],
+    skills: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman', 'Figma', 'Vercel', 'Netlify', 'Render'],
   },
    {
-    title: 'Microsoft Tools',
+    title: 'Microsoft Technologies',
     icon: Mic,
     skills: ['MS-Excel', 'MS-Word', 'MS-PowerPoint', 'Power BI', 'MS-Azure'],
   },
   {
     title: 'Soft Skills',
     icon: Users,
-    skills: ['Problem Solving', 'Quick Learning', 'Critical Thinking', 'Communication', 'Team Collaboration', 'Agile Mindset'],
+    skills: ['Problem Solving', 'Fast Learner', 'Critical Thinking', 'Communication', 'Team Collaboration', 'Agile Mindset'],
   },
 ];
 
@@ -124,4 +126,39 @@ export const PROJECTS = [
     imageHint: PlaceHolderImages.find(p => p.id === 'project-1')?.imageHint || '',
     link: '#',
   },
+];
+
+export const EDUCATION = [
+    {
+        degree: 'B. Tech in Computer Science Engineering',
+        institution: 'Greater Kolkata College of Engineering and Management',
+        duration: '2022 - 2026',
+        score: 'CGPA: 7.5/10'
+    },
+    {
+        degree: 'Higher Secondary (WBCHSE)',
+        institution: 'R.B.B. High (H.S.) School',
+        duration: '2022',
+        score: '85% (PCMB)'
+    },
+    {
+        degree: 'Secondary (WBBSE)',
+        institution: 'R.B.B. High (H.S.) School',
+        duration: '2020',
+        score: '80%'
+    }
+];
+
+export const CERTIFICATIONS = [
+    'Full-Stack (MERN) BCT Training',
+    'AWS AI-ML Virtual Internship',
+    'Palo Alto Cybersecurity Virtual Internship',
+    'Blue Prism Intelligent Automation Virtual Internship',
+    'Zscaler Zero Trust Cloud Security Virtual Internship'
+];
+
+export const LANGUAGES = [
+    { name: 'English', icon: Languages },
+    { name: 'Hindi', icon: Languages },
+    { name: 'Bengali', icon: Languages }
 ];

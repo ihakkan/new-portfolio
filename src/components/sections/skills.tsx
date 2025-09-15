@@ -40,7 +40,7 @@ export default function Skills() {
       >
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-headline font-bold">
-            <span className="text-accent glow-sm">02.</span> Skills Matrix
+            <span className="text-accent glow-sm">03.</span> Skills Matrix
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground mt-4">
             A breakdown of my technical and professional abilities.

@@ -57,7 +57,7 @@ export default function Contact() {
         )}
       >
         <h2 className="text-3xl sm:text-4xl font-headline font-bold mb-4">
-          <span className="text-accent glow-sm">04.</span> Get In Touch
+          <span className="text-accent glow-sm">06.</span> Get In Touch
         </h2>
         <p className="max-w-2xl mx-auto text-muted-foreground mb-12">
           Have a project in mind, want to collaborate, or just want to say hi? My inbox is always open.

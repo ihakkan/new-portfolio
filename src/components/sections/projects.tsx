@@ -39,7 +39,7 @@ export default function Projects() {
       >
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-headline font-bold">
-            <span className="text-accent glow-sm">03.</span> My Projects
+            <span className="text-accent glow-sm">04.</span> My Projects
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground mt-4">
             A selection of projects where I've turned complex ideas into reality.

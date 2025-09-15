@@ -15,14 +15,16 @@ export default function Header() {
       setScrolled(window.scrollY > 10);
       
       const sections = NAV_LINKS.map(link => document.querySelector(link.href));
-      const scrollPosition = window.scrollY + window.innerHeight / 2;
+      const scrollPosition = window.scrollY + window.innerHeight / 3;
 
+      let currentSection = '';
       for (const section of sections) {
         if (section && section.offsetTop <= scrollPosition && section.offsetTop + section.clientHeight > scrollPosition) {
-          setActiveSection(section.id);
+          currentSection = section.id;
           break;
         }
       }
+      setActiveSection(currentSection);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -46,6 +48,10 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className={cn(
                 'px-4 py-1.5 rounded-full text-sm font-medium transition-colors',
                 activeSection === link.href.substring(1)
