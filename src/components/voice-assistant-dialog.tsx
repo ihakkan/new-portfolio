@@ -2,7 +2,7 @@
 // @ts-nocheck
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Mic, LoaderCircle, BrainCircuit, User, Send } from 'lucide-react';
+import { Mic, LoaderCircle, BrainCircuit, User, Send, MessageSquare, Voicemail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
@@ -11,8 +11,11 @@ import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 type Status = 'idle' | 'listening' | 'processing' | 'speaking' | 'error';
+type ChatMode = 'voice' | 'text';
 type ConversationTurn = {
   speaker: 'user' | 'assistant';
   text: string;
@@ -24,12 +27,29 @@ export default function VoiceAssistantDialog() {
   const [status, setStatus] = useState<Status>('idle');
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
   const [textInput, setTextInput] = useState('');
+  const [chatMode, setChatMode] = useState<ChatMode>('voice');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
 
+  const stopSpeaking = useCallback(() => {
+     if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    if (status === 'speaking') {
+      setStatus('idle');
+    }
+  }, [status]);
+  
+  const handleModeChange = (isTextMode: boolean) => {
+    const newMode = isTextMode ? 'text' : 'voice';
+    setChatMode(newMode);
+    stopSpeaking();
+  };
+
   const speak = useCallback(async (text: string) => {
-    if (!text) return;
+    if (!text || chatMode !== 'voice') return;
     try {
       setStatus('speaking');
       const ttsResult = await textToSpeech({ text });
@@ -44,7 +64,7 @@ export default function VoiceAssistantDialog() {
       toast({ title: 'Speech Error', description: 'Could not play audio.', variant: 'destructive' });
       setStatus('idle');
     }
-  }, [toast]);
+  }, [toast, chatMode]);
 
   const handleAssistantResponse = useCallback(async (input: VoiceAssistantInput) => {
       setConversation((prev) => [...prev, { speaker: 'user', text: input.question }]);
@@ -57,7 +77,11 @@ export default function VoiceAssistantDialog() {
           const element = document.getElementById(targetSection);
           if (element) element.scrollIntoView({ behavior: 'smooth' });
           setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
-          setStatus('idle');
+          if (chatMode === 'voice') {
+            await speak(answer);
+          } else {
+            setStatus('idle');
+          }
         } else if (answer) {
           setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
           await speak(answer);
@@ -73,7 +97,7 @@ export default function VoiceAssistantDialog() {
         setConversation(prev => [...prev, { speaker: 'assistant', text: errorMsg }]);
         toast({ title: 'Error', description: errorMsg, variant: 'destructive' });
       }
-  }, [speak, toast]);
+  }, [speak, toast, chatMode]);
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,14 +107,12 @@ export default function VoiceAssistantDialog() {
   };
 
   useEffect(() => {
-    // Greet the user when the component mounts
     const greetUser = async () => {
         setConversation([{ speaker: 'assistant', text: GREETING }]);
         await speak(GREETING);
     };
     greetUser();
 
-    // Setup Speech Recognition
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
@@ -122,7 +144,6 @@ export default function VoiceAssistantDialog() {
       recognitionRef.current = recognition;
     }
     
-    // Setup Audio element
     const audio = new Audio();
     audio.onended = () => setStatus('idle');
     audioRef.current = audio;
@@ -135,6 +156,8 @@ export default function VoiceAssistantDialog() {
   }, []);
 
   const toggleListening = () => {
+    if (chatMode !== 'voice') return;
+    
     if (!recognitionRef.current) {
       toast({ title: 'Not Supported', description: 'Voice recognition is not supported in your browser.', variant: 'destructive' });
       return;
@@ -144,9 +167,7 @@ export default function VoiceAssistantDialog() {
       recognitionRef.current.stop();
       setStatus('idle');
     } else if (status === 'speaking' && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setStatus('idle');
+      stopSpeaking();
     } else if (status === 'idle' || status === 'error') {
       recognitionRef.current.start();
       setStatus('listening');
@@ -160,7 +181,7 @@ export default function VoiceAssistantDialog() {
       case 'processing':
         return <LoaderCircle className="w-6 h-6 animate-spin" />;
        case 'speaking':
-        return <Mic className="w-6 h-6" />;
+        return <Voicemail className="w-6 h-6 text-accent" />;
       default:
         return <Mic className="w-6 h-6" />;
     }
@@ -168,7 +189,22 @@ export default function VoiceAssistantDialog() {
 
   return (
     <div className="flex flex-col h-[60vh] max-h-[500px]">
-      <ScrollArea className="flex-grow p-4 -mx-4">
+      <div className="flex items-center justify-center gap-4 pb-4 border-b border-border/50">
+          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer', chatMode === 'voice' ? 'text-accent' : 'text-muted-foreground')}>
+              <Voicemail className="w-5 h-5"/> Voice
+          </Label>
+          <Switch
+            id="chat-mode"
+            checked={chatMode === 'text'}
+            onCheckedChange={handleModeChange}
+            aria-label="Toggle chat mode"
+          />
+          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer', chatMode === 'text' ? 'text-accent' : 'text-muted-foreground')}>
+              <MessageSquare className="w-5 h-5"/> Text
+          </Label>
+      </div>
+
+      <ScrollArea className="flex-grow p-4 -mx-4 mt-4">
         <div className="space-y-6">
           {conversation.map((turn, index) => (
             <div
@@ -226,14 +262,15 @@ export default function VoiceAssistantDialog() {
               size="icon"
               onClick={toggleListening}
               className="w-10 h-10 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50 flex-shrink-0"
-              disabled={status === 'processing'}
+              disabled={status === 'processing' || chatMode === 'text'}
+              aria-label={chatMode === 'voice' ? 'Use microphone' : 'Microphone disabled in text mode'}
             >
               {getMicIcon()}
             </Button>
             <Input 
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
-                placeholder="Type your message..."
+                placeholder={chatMode === 'voice' ? "Or type your message..." : "Type your message..."}
                 className="flex-grow bg-secondary focus-visible:ring-accent"
                 disabled={status !== 'idle'}
             />
@@ -242,6 +279,7 @@ export default function VoiceAssistantDialog() {
                 size="icon"
                 className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
                 disabled={status !== 'idle' || !textInput.trim()}
+                aria-label="Send message"
             >
                 <Send className="w-5 h-5"/>
             </Button>

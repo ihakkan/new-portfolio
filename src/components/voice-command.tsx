@@ -1,7 +1,7 @@
 'use client';
 // @ts-nocheck
 import { useState, useEffect } from 'react';
-import { Mic } from 'lucide-react';
+import { Mic, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Tooltip,
@@ -70,10 +70,10 @@ export default function VoiceCommandButton() {
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent className="sm:max-w-[425px] bg-background/80 backdrop-blur-lg border-accent/30">
+      <DialogContent className="sm:max-w-md bg-background/80 backdrop-blur-lg border-accent/30">
         <DialogHeader>
-          <DialogTitle className="text-xl font-headline text-accent glow-sm flex items-center gap-2">
-            <Mic className="w-5 h-5" /> Voice Assistant
+          <DialogTitle className="text-xl font-headline text-accent glow-sm flex items-center gap-3">
+            <Bot className="w-6 h-6" /> HakkanOS Assistant
           </DialogTitle>
         </DialogHeader>
         {/* The dialog content is rendered conditionally to ensure it has access to window APIs */}
