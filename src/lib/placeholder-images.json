@@ -17,6 +17,36 @@
       "description": "An abstract representation of a neural network or AI brain.",
       "imageUrl": "https://picsum.photos/seed/3/600/400",
       "imageHint": "ai network"
+    },
+    {
+      "id": "project-confess-code",
+      "description": "A stylized image of anonymous masks and code.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "anonymous code"
+    },
+    {
+      "id": "project-verify-ai",
+      "description": "An abstract image representing verification and authenticity.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "ai verification"
+    },
+    {
+      "id": "project-alu-chat",
+      "description": "An image showing two contrasting chatbot faces, one friendly and one angry.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "chatbot faces"
+    },
+    {
+      "id": "project-meme-mate",
+      "description": "A colorful grid of popular internet memes.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "meme collage"
+    },
+    {
+      "id": "project-reel-xtract",
+      "description": "A smartphone screen showing a video reel with a download icon.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "video download"
     }
   ]
 }

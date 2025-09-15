@@ -1,17 +1,29 @@
 'use client';
 import { useRef } from 'react';
-import {
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts';
+import { motion } from 'framer-motion';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
-import { SKILLS } from '@/lib/data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SKILL_CATEGORIES } from '@/lib/data';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+
+const categoryVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      delay: i * 0.1,
+      duration: 0.5,
+      ease: 'easeOut',
+    },
+  }),
+};
 
 export default function Skills() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,8 +34,8 @@ export default function Skills() {
       <div
         ref={ref}
         className={cn(
-          'section-container transition-all duration-700 ease-in-out',
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          'section-container transition-opacity duration-700 ease-in-out',
+          isVisible ? 'opacity-100' : 'opacity-0'
         )}
       >
         <div className="text-center mb-16">
@@ -31,54 +43,48 @@ export default function Skills() {
             <span className="text-accent glow-sm">02.</span> Skills Matrix
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground mt-4">
-            My technical capabilities visualized in a holographic matrix.
+            A breakdown of my technical and professional abilities.
           </p>
         </div>
-        
-        <Card className="bg-card/50 backdrop-blur-sm border-border/50">
-            <CardContent className="p-4 sm:p-6">
-                 <ResponsiveContainer width="100%" height={400}>
-                  <RadarChart cx="50%" cy="50%" outerRadius="80%" data={SKILLS}>
-                    <defs>
-                        <radialGradient id="skill-gradient">
-                            <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
-                            <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                        </radialGradient>
-                    </defs>
-                    <PolarGrid stroke="hsl(var(--border) / 0.5)" />
-                    <PolarAngleAxis
-                      dataKey="subject"
-                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 14 }}
-                      className="font-headline"
-                    />
-                    <Radar
-                      name="Proficiency"
-                      dataKey="A"
-                      stroke="hsl(var(--accent))"
-                      fill="hsl(var(--accent))"
-                      fillOpacity={0.2}
-                    />
-                    <Radar
-                      name="Framework"
-                      dataKey="B"
-                      stroke="hsl(var(--primary))"
-                      fill="url(#skill-gradient)"
-                      fillOpacity={0.6}
-                    />
-                    <Tooltip
-                        contentStyle={{
-                            background: 'hsl(var(--background) / 0.8)',
-                            borderColor: 'hsl(var(--border))',
-                            borderRadius: 'var(--radius)',
-                            backdropFilter: 'blur(4px)',
-                            color: 'hsl(var(--foreground))'
-                        }}
-                        cursor={{ stroke: 'hsl(var(--accent))', strokeWidth: 1, strokeDasharray: '3 3' }}
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
-            </CardContent>
-        </Card>
+
+        <Accordion
+          type="single"
+          collapsible
+          className="w-full max-w-4xl mx-auto"
+          defaultValue="item-0"
+        >
+          {SKILL_CATEGORIES.map((category, index) => (
+            <motion.div
+              key={category.title}
+              custom={index}
+              initial="hidden"
+              animate={isVisible ? 'visible' : 'hidden'}
+              variants={categoryVariants}
+            >
+              <AccordionItem value={`item-${index}`} className="border-b-border/50">
+                <AccordionTrigger className="text-lg font-headline text-foreground hover:no-underline hover:text-accent transition-colors py-6">
+                  <div className="flex items-center gap-4">
+                    <category.icon className="w-6 h-6 text-accent" />
+                    {category.title}
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="flex flex-wrap gap-3 p-4">
+                    {category.skills.map((skill) => (
+                      <Badge
+                        key={skill}
+                        variant="outline"
+                        className="text-base font-code border-primary/50 text-primary-foreground bg-primary/20 px-4 py-2"
+                      >
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </motion.div>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
