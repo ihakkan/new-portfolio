@@ -207,7 +207,7 @@ export default function VoiceAssistantDialog() {
             >
               <AnimatedBotAvatar status={status} />
             </div>
-            <p className="mt-4 text-muted-foreground max-w-sm h-10">
+            <p className="mt-4 text-muted-foreground max-w-sm">
               {status === 'processing' ? 'Thinking...' : lastAssistantMessage}
             </p>
           </div>
