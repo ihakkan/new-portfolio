@@ -31,7 +31,7 @@ const splitIntoSentences = (text) => {
     return text.match(/[^.!?]+[.!?]*/g) || [text];
 };
 
-export default function VoiceAssistantDialog() {
+export default function VoiceAssistantDialog({ setOpen }) {
   const [status, setStatus] = useState<Status>('idle');
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
   const [textInput, setTextInput] = useState('');
@@ -76,10 +76,11 @@ export default function VoiceAssistantDialog() {
     }
   };
 
-  const speak = useCallback(async (text: string) => {
+  const speak = useCallback(async (text: string, onEnd?: () => void) => {
     setCurrentSpokenText(status === 'processing' ? 'Thinking...' : text);
     if (!text || chatMode !== 'voice') {
       setStatus('idle');
+      if (onEnd) onEnd();
       return;
     };
     try {
@@ -90,15 +91,24 @@ export default function VoiceAssistantDialog() {
         toast({ title: 'Speech Error', description: ttsResult.error, variant: 'destructive' });
         setStatus('error');
         setCurrentSpokenText(ttsResult.error);
+        if (onEnd) onEnd();
         return;
       }
 
       if (ttsResult && ttsResult.audioDataUri && audioRef.current) {
+        if (onEnd) {
+          const onAudioEnd = () => {
+            onEnd();
+            audioRef.current?.removeEventListener('ended', onAudioEnd);
+          };
+          audioRef.current.addEventListener('ended', onAudioEnd);
+        }
         audioRef.current.src = ttsResult.audioDataUri;
         audioRef.current.play();
       } else {
          setStatus('idle');
          setCurrentSpokenText('');
+         if (onEnd) onEnd();
       }
     } catch (error) {
       console.error('TTS error:', error);
@@ -106,6 +116,7 @@ export default function VoiceAssistantDialog() {
       toast({ title: 'Speech Error', description: errorMsg, variant: 'destructive' });
       setStatus('error');
       setCurrentSpokenText(errorMsg);
+      if (onEnd) onEnd();
     }
   }, [toast, chatMode, status]);
 
@@ -119,12 +130,19 @@ export default function VoiceAssistantDialog() {
 
         setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
 
-        if (targetSection) {
-          const element = document.getElementById(targetSection);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }
-        
-        await speak(answer);
+        const onSpeakingEnd = () => {
+            if (targetSection) {
+              const element = document.getElementById(targetSection);
+              if (element) {
+                setTimeout(() => {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                  setOpen(false);
+                }, 100);
+              }
+            }
+        };
+
+        await speak(answer, onSpeakingEnd);
 
       } catch (error) {
         console.error('Assistant error:', error);
@@ -133,11 +151,11 @@ export default function VoiceAssistantDialog() {
         toast({ title: 'Error', description: errorMsg, variant: 'destructive' });
         await speak(errorMsg);
       }
-  }, [speak, toast]);
+  }, [speak, toast, setOpen]);
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!textInput.trim() || status !== 'idle' && status !== 'error') return;
+    if (!textInput.trim() || (status !== 'idle' && status !== 'error')) return;
     handleAssistantResponse({ question: textInput });
     setTextInput('');
   };

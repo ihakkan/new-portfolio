@@ -77,7 +77,7 @@ export default function VoiceCommandButton() {
           </DialogTitle>
         </DialogHeader>
         {/* The dialog content is rendered conditionally to ensure it has access to window APIs */}
-        {open && <VoiceAssistantDialog />}
+        {open && <VoiceAssistantDialog setOpen={setOpen} />}
       </DialogContent>
     </Dialog>
   );
