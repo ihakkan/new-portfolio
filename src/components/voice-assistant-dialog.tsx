@@ -57,16 +57,23 @@ export default function VoiceAssistantDialog() {
     try {
       setStatus('speaking');
       const ttsResult = await textToSpeech({ text });
+      
+      if (ttsResult.error) {
+        toast({ title: 'Speech Error', description: ttsResult.error, variant: 'destructive' });
+        setStatus('error');
+        return;
+      }
+
       if (ttsResult && ttsResult.audioDataUri && audioRef.current) {
         audioRef.current.src = ttsResult.audioDataUri;
         audioRef.current.play();
       } else {
-        throw new Error('Text-to-speech conversion failed.');
+         setStatus('idle');
       }
     } catch (error) {
       console.error('TTS error:', error);
       toast({ title: 'Speech Error', description: 'Could not play audio.', variant: 'destructive' });
-      setStatus('idle');
+      setStatus('error');
     }
   }, [toast, chatMode]);
 

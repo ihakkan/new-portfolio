@@ -19,6 +19,7 @@ export type TextToSpeechInput = z.infer<typeof TextToSpeechInputSchema>;
 
 const TextToSpeechOutputSchema = z.object({
   audioDataUri: z.string().describe('The generated audio as a base64-encoded data URI.'),
+  error: z.string().optional().describe('An error message if audio generation failed.'),
 });
 export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;
 
@@ -80,7 +81,7 @@ const textToSpeechFlow = ai.defineFlow(
       });
 
       if (!media || !media.url) {
-        throw new Error('No audio media returned from the text-to-speech service.');
+        return { audioDataUri: '', error: 'No audio media returned from the text-to-speech service.' };
       }
 
       const audioBuffer = Buffer.from(
@@ -95,9 +96,9 @@ const textToSpeechFlow = ai.defineFlow(
       };
     } catch (error: any) {
         if (error.message && error.message.includes('429 Too Many Requests')) {
-            throw new Error('Text-to-speech quota exceeded. Please try again later.');
+            return { audioDataUri: '', error: 'Text-to-speech quota exceeded. Please try again later.' };
         }
-        throw new Error('Failed to generate audio from text.');
+        return { audioDataUri: '', error: 'Failed to generate audio from text.' };
     }
   }
 );
