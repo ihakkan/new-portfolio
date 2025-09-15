@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import AnimatedBotAvatar from './animated-bot-avatar';
+import { AnimatePresence, motion } from 'framer-motion';
 
 type Status = 'idle' | 'listening' | 'processing' | 'speaking' | 'error';
 type ChatMode = 'voice' | 'text';
@@ -24,11 +25,18 @@ type ConversationTurn = {
 
 const GREETING = "Hi! What do you want to know about Hakkan? Just ask me.";
 
+const splitIntoSentences = (text) => {
+    if (!text) return [];
+    // Split by sentences, keeping the delimiter.
+    return text.match(/[^.!?]+[.!?]*/g) || [text];
+};
+
 export default function VoiceAssistantDialog() {
   const [status, setStatus] = useState<Status>('idle');
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
   const [textInput, setTextInput] = useState('');
   const [chatMode, setChatMode] = useState<ChatMode>('voice');
+  const [currentSpokenText, setCurrentSpokenText] = useState(GREETING);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -56,16 +64,20 @@ export default function VoiceAssistantDialog() {
     }
     if (status === 'speaking') {
       setStatus('idle');
+      setCurrentSpokenText('');
     }
   }, [status]);
   
   const handleModeChange = (isTextMode: boolean) => {
     const newMode = isTextMode ? 'text' : 'voice';
-    setChatMode(newMode);
-    stopSpeaking();
+    if (chatMode !== newMode) {
+        setChatMode(newMode);
+        stopSpeaking();
+    }
   };
 
   const speak = useCallback(async (text: string) => {
+    setCurrentSpokenText(status === 'processing' ? 'Thinking...' : text);
     if (!text || chatMode !== 'voice') {
       setStatus('idle');
       return;
@@ -77,6 +89,7 @@ export default function VoiceAssistantDialog() {
       if (ttsResult.error) {
         toast({ title: 'Speech Error', description: ttsResult.error, variant: 'destructive' });
         setStatus('error');
+        setCurrentSpokenText(ttsResult.error);
         return;
       }
 
@@ -85,17 +98,21 @@ export default function VoiceAssistantDialog() {
         audioRef.current.play();
       } else {
          setStatus('idle');
+         setCurrentSpokenText('');
       }
     } catch (error) {
       console.error('TTS error:', error);
-      toast({ title: 'Speech Error', description: 'Could not play audio.', variant: 'destructive' });
+      const errorMsg = 'Could not play audio.';
+      toast({ title: 'Speech Error', description: errorMsg, variant: 'destructive' });
       setStatus('error');
+      setCurrentSpokenText(errorMsg);
     }
-  }, [toast, chatMode]);
+  }, [toast, chatMode, status]);
 
   const handleAssistantResponse = useCallback(async (input: VoiceAssistantInput) => {
       setConversation((prev) => [...prev, { speaker: 'user', text: input.question }]);
       setStatus('processing');
+      setCurrentSpokenText('Thinking...');
       try {
         const result: VoiceAssistantOutput = await voiceAssistant(input);
         const { answer, targetSection } = result;
@@ -120,7 +137,7 @@ export default function VoiceAssistantDialog() {
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!textInput.trim() || (status !== 'idle' && status !== 'error')) return;
+    if (!textInput.trim() || status !== 'idle' && status !== 'error') return;
     handleAssistantResponse({ question: textInput });
     setTextInput('');
   };
@@ -144,7 +161,7 @@ export default function VoiceAssistantDialog() {
         if (command.trim()) {
             handleAssistantResponse({ question: command });
         } else {
-            setStatus('idle');
+            if (status === 'listening') setStatus('idle');
         }
       };
 
@@ -164,12 +181,17 @@ export default function VoiceAssistantDialog() {
     }
     
     const audio = new Audio();
-    audio.onended = () => setStatus('idle');
+    audio.onended = () => {
+        setStatus('idle');
+        setCurrentSpokenText('');
+    };
     audioRef.current = audio;
 
     return () => {
       recognitionRef.current?.abort();
-      audioRef.current?.pause();
+      if(audioRef.current) {
+        audioRef.current.pause();
+      }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -192,8 +214,50 @@ export default function VoiceAssistantDialog() {
       setStatus('listening');
     }
   };
+  
+  const SpokenTextDisplay = ({ text, status }) => {
+    const [sentences, setSentences] = useState([]);
+    const [currentSentenceIndex, setCurrentSentenceIndex] = useState(0);
 
-  const lastAssistantMessage = conversation.filter(t => t.speaker === 'assistant').pop()?.text || GREETING;
+    useEffect(() => {
+        if (status === 'speaking' && text) {
+            const split = splitIntoSentences(text);
+            setSentences(split);
+            setCurrentSentenceIndex(0);
+        }
+    }, [text, status]);
+
+    useEffect(() => {
+        if (status === 'speaking' && sentences.length > 0 && currentSentenceIndex < sentences.length -1) {
+            // Estimate duration based on text length. Adjust multiplier as needed.
+            const duration = sentences[currentSentenceIndex].length * 60;
+            const timer = setTimeout(() => {
+                setCurrentSentenceIndex(i => i + 1);
+            }, duration);
+            return () => clearTimeout(timer);
+        }
+    }, [currentSentenceIndex, sentences, status]);
+
+    const displayedText = status === 'speaking'
+        ? sentences[currentSentenceIndex]
+        : text;
+
+    return (
+        <div className="mt-4 text-muted-foreground max-w-sm text-center min-h-[4rem] flex items-center justify-center">
+            <AnimatePresence mode="wait">
+                <motion.p
+                    key={status === 'speaking' ? currentSentenceIndex : text}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                >
+                    {displayedText}
+                </motion.p>
+            </AnimatePresence>
+        </div>
+    );
+};
 
   return (
     <div className="flex flex-col h-[60vh] max-h-[500px]">
@@ -223,12 +287,13 @@ export default function VoiceAssistantDialog() {
             >
               <AnimatedBotAvatar status={status} />
             </div>
-            <p className="mt-4 text-muted-foreground max-w-sm">
-              {status === 'processing' ? 'Thinking...' : lastAssistantMessage}
-            </p>
+             <SpokenTextDisplay
+                text={status === 'processing' ? 'Thinking...' : currentSpokenText}
+                status={status}
+            />
           </div>
         ) : (
-          <ScrollArea className="flex-grow p-4 -mx-4" ref={scrollAreaRef}>
+          <ScrollArea className="flex-grow p-4 -mx-4 h-0" ref={scrollAreaRef}>
             <div className="space-y-6">
               {conversation.map((turn, index) => (
                 <div
@@ -294,7 +359,7 @@ export default function VoiceAssistantDialog() {
                     type="submit" 
                     size="icon"
                     className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
-                    disabled={status !== 'idle' && status !== 'error' || !textInput.trim()}
+                    disabled={(status !== 'idle' && status !== 'error') || !textInput.trim()}
                     aria-label="Send message"
                 >
                     <Send className="w-5 h-5"/>
