@@ -1,0 +1,33 @@
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative w-full h-screen flex items-center justify-center text-center overflow-hidden"
+    >
+      <div className="relative z-10 max-w-4xl mx-auto px-4">
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-headline font-bold mb-4">
+          <span className="text-accent hover:animate-text-glitch inline-block">Hakkan</span>{' '}
+          <span className="text-foreground">Parbej Shah</span>
+        </h1>
+        <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto mb-8">
+          Full-Stack Developer & UI/UX Designer crafting futuristic experiences for the web.
+        </p>
+        <div className="flex justify-center gap-4">
+          <Link href="#projects">
+            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform hover:scale-105">
+              View My Work
+            </Button>
+          </Link>
+          <Link href="#contact">
+            <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-transform hover:scale-105">
+              Get In Touch
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

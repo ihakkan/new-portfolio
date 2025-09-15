@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "description": "A screenshot of a futuristic user interface for a web application.",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageHint": "futuristic ui"
+    },
+    {
+      "id": "project-2",
+      "description": "A data visualization dashboard with glowing charts and graphs.",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageHint": "data dashboard"
+    },
+    {
+      "id": "project-3",
+      "description": "An abstract representation of a neural network or AI brain.",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageHint": "ai network"
+    }
+  ]
 }
