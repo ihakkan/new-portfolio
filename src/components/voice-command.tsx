@@ -1,16 +1,19 @@
 'use client';
 // @ts-nocheck
 import { useState, useRef, useEffect } from 'react';
-import { Mic, MicOff, LoaderCircle } from 'lucide-react';
+import { Mic, MicOff, LoaderCircle, Volume2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { voiceNavigation } from '@/ai/flows/voice-command-navigation';
+import { voiceAssistant } from '@/ai/flows/voice-command-navigation';
+import { textToSpeech } from '@/ai/flows/text-to-speech';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
-type Status = 'idle' | 'listening' | 'processing' | 'error';
+type Status = 'idle' | 'listening' | 'processing' | 'speaking' | 'error';
 
 export default function VoiceCommandButton() {
   const [status, setStatus] = useState<Status>('idle');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -25,30 +28,48 @@ export default function VoiceCommandButton() {
       recognition.onresult = async (event) => {
         const command = event.results[0][0].transcript;
         console.log('Voice command received:', command);
+        if (!command.trim()) {
+            setStatus('idle');
+            return;
+        }
         setStatus('processing');
         try {
-          const result = await voiceNavigation({ voiceCommand: command });
-          const sectionId = result.targetSection;
-          if (sectionId) {
-            const element = document.getElementById(sectionId);
+          // Get response from the assistant
+          const result = await voiceAssistant({ question: command });
+          const { answer, targetSection } = result;
+
+          if (targetSection) {
+            const element = document.getElementById(targetSection);
             if (element) {
               element.scrollIntoView({ behavior: 'smooth' });
               toast({
                 title: 'Navigating',
-                description: `Moving to ${sectionId} section.`,
+                description: `Moving to ${targetSection} section.`,
               });
-            } else {
-              throw new Error(`Section "${sectionId}" not found.`);
             }
-          } else if(command) {
+             setStatus('idle');
+          } else if (answer) {
+             // Convert text to speech
+            const ttsResult = await textToSpeech({ text: answer });
+            if (ttsResult && ttsResult.audioDataUri) {
+              if (audioRef.current) {
+                audioRef.current.src = ttsResult.audioDataUri;
+                audioRef.current.play();
+                setStatus('speaking');
+              }
+            } else {
+                 throw new Error('Text-to-speech conversion failed.');
+            }
+          } else {
              toast({
                 title: 'Command not recognized',
-                description: 'Please try a command like "show me projects".',
+                description: 'Sorry, I didn\'t understand that. Please try again.',
                 variant: 'destructive',
               });
+              setStatus('idle');
           }
         } catch (error) {
-          console.error('Navigation error:', error);
+          console.error('Assistant error:', error);
           setStatus('error');
           toast({
             title: 'Error',
@@ -56,17 +77,18 @@ export default function VoiceCommandButton() {
             variant: 'destructive',
           });
         }
-        setStatus('idle');
       };
 
       recognition.onerror = (event) => {
         console.error('Speech recognition error:', event.error);
-        if (event.error === 'no-speech' || event.error === 'audio-capture') {
-             toast({ title: 'No speech detected', description: 'Please try again.', variant: 'destructive' });
-        } else {
-            toast({ title: 'Recognition Error', description: 'Something went wrong.', variant: 'destructive' });
+        if (event.error !== 'aborted') {
+            if (event.error === 'no-speech' || event.error === 'audio-capture') {
+                toast({ title: 'No speech detected', description: 'Please try again.', variant: 'destructive' });
+            } else {
+                toast({ title: 'Recognition Error', description: 'Something went wrong.', variant: 'destructive' });
+            }
+            setStatus('error');
         }
-        setStatus('error');
       };
       
       recognition.onend = () => {
@@ -76,6 +98,21 @@ export default function VoiceCommandButton() {
       };
 
       recognitionRef.current = recognition;
+    }
+    
+    // Setup Audio element
+    const audio = new Audio();
+    audio.onended = () => setStatus('idle');
+    audioRef.current = audio;
+
+    return () => {
+        if (recognitionRef.current) {
+            recognitionRef.current.abort();
+        }
+        if (audioRef.current) {
+            audioRef.current.pause();
+            audioRef.current = null;
+        }
     }
   }, [toast, status]);
 
@@ -87,6 +124,10 @@ export default function VoiceCommandButton() {
 
     if (status === 'listening') {
       recognitionRef.current.stop();
+      setStatus('idle');
+    } else if (status === 'speaking' && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
       setStatus('idle');
     } else {
       recognitionRef.current.start();
@@ -100,10 +141,27 @@ export default function VoiceCommandButton() {
         return <Mic className="w-5 h-5 animate-pulse text-destructive" />;
       case 'processing':
         return <LoaderCircle className="w-5 h-5 animate-spin" />;
+      case 'speaking':
+        return <Volume2 className="w-5 h-5 text-accent" />;
       case 'error':
         return <MicOff className="w-5 h-5" />;
       default:
         return <Mic className="w-5 h-5" />;
+    }
+  };
+  
+    const getTooltipText = () => {
+    switch (status) {
+      case 'listening':
+        return 'Listening...';
+      case 'processing':
+        return 'Thinking...';
+      case 'speaking':
+        return 'Speaking... Click to stop.';
+      case 'error':
+        return 'Error! Try again.';
+      default:
+        return 'Ask a question';
     }
   };
 
@@ -115,20 +173,20 @@ export default function VoiceCommandButton() {
                     variant="ghost"
                     size="icon"
                     onClick={toggleListening}
-                    className="text-muted-foreground hover:text-accent hover:bg-accent/10"
+                    className="text-muted-foreground hover:text-accent hover:bg-accent/10 relative"
                     aria-label="Use voice command"
                     disabled={status === 'processing'}
                 >
                     {getIcon()}
+                    {status === 'speaking' && (
+                        <X className="w-3 h-3 absolute bottom-0 right-0 text-muted-foreground" />
+                    )}
                 </Button>
             </TooltipTrigger>
             <TooltipContent>
-                <p>{status === 'listening' ? 'Listening...' : 'Use voice command'}</p>
+                <p>{getTooltipText()}</p>
             </TooltipContent>
         </Tooltip>
     </TooltipProvider>
   );
 }
-
-// Dummy components for Tooltip since they are part of shadcn
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';

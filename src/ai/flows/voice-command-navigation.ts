@@ -1,59 +1,88 @@
 'use server';
 
 /**
- * @fileOverview This file implements the voice command navigation flow for the HakkanOS portfolio.
+ * @fileOverview This file implements the voice command flow for the HakkanOS portfolio.
  *
- * It allows users to navigate the site using voice commands, such as "Show me Hakkan's projects".
- * The flow uses a Genkit prompt to interpret the voice command and determine the appropriate section to navigate to.
+ * It allows users to ask questions about Hakkan Parbej Shah and his portfolio.
+ * The flow uses a Genkit prompt to interpret the question and generate a helpful answer.
  *
- * @interface VoiceNavigationInput - The input type for the voiceNavigation function, containing the voice command.
- * @interface VoiceNavigationOutput - The output type for the voiceNavigation function, indicating the section to navigate to.
- * @function voiceNavigation - A function that processes the voice command and returns the target section.
+ * @interface VoiceAssistantInput - The input type for the voiceAssistant function, containing the user's question.
+ * @interface VoiceAssistantOutput - The output type for the voiceAssistant function, containing the assistant's answer.
+ * @function voiceAssistant - A function that processes the question and returns an answer.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { SKILL_CATEGORIES, PROJECTS, EDUCATION, CERTIFICATIONS } from '@/lib/data';
 
-const VoiceNavigationInputSchema = z.object({
-  voiceCommand: z.string().describe('The voice command spoken by the user.'),
+const VoiceAssistantInputSchema = z.object({
+  question: z.string().describe('The question asked by the user.'),
 });
-export type VoiceNavigationInput = z.infer<typeof VoiceNavigationInputSchema>;
+export type VoiceAssistantInput = z.infer<typeof VoiceAssistantInputSchema>;
 
-const VoiceNavigationOutputSchema = z.object({
-  targetSection: z
+const VoiceAssistantOutputSchema = z.object({
+  answer: z
     .string()
     .describe(
-      'The target section to navigate to, based on the voice command. e.g., "projects", "skills", "resume", "contact".' 
+      'The helpful and professional answer to the user\'s question, in the persona of an assistant for Hakkan Parbej Shah.'
     ),
+    targetSection: z.string().optional().describe('If the user asks to navigate, this is the target section ID. e.g., "projects", "skills", "resume", "contact".')
 });
-export type VoiceNavigationOutput = z.infer<typeof VoiceNavigationOutputSchema>;
+export type VoiceAssistantOutput = z.infer<typeof VoiceAssistantOutputSchema>;
 
-export async function voiceNavigation(input: VoiceNavigationInput): Promise<VoiceNavigationOutput> {
-  return voiceNavigationFlow(input);
+export async function voiceAssistant(input: VoiceAssistantInput): Promise<VoiceAssistantOutput> {
+  return voiceAssistantFlow(input);
 }
 
-const navigationPrompt = ai.definePrompt({
-  name: 'navigationPrompt',
-  input: {schema: VoiceNavigationInputSchema},
-  output: {schema: VoiceNavigationOutputSchema},
-  prompt: `You are a navigation assistant for a personal portfolio website. The website has the following sections: projects, skills, resume, contact.
+// Prepare a string representation of the portfolio data
+const portfolioContext = `
+Hakkan Parbej Shah's Profile:
+- Role: Full-Stack Developer & UI/UX Designer
+- Bio: A B.Tech CSE student passionate about building creative, scalable, and secure web applications. Solid understanding of Data Structures, Algorithms, and OOP. Enjoys both frontend and backend development. Experienced with Agile environments, including analysis, coding, testing, and deployment. Aims to create impactful user experiences by solving problems and learning new technologies.
 
-  The user will provide a voice command, and you must determine which section the user wants to navigate to.
+Education:
+${EDUCATION.map(edu => `- ${edu.degree} from ${edu.institution} (${edu.duration}), Score: ${edu.score}`).join('\n')}
 
-  Voice Command: {{{voiceCommand}}}
+Skills:
+${SKILL_CATEGORIES.map(cat => `- ${cat.title}: ${cat.skills.join(', ')}`).join('\n')}
 
-  Based on the voice command, determine the most appropriate section to navigate to. Return the name of the section. Possible values are: projects, skills, resume, contact. If the voice command is not clear, default to the home page (return an empty string).
-  `,
+Projects:
+${PROJECTS.map(proj => `- ${proj.title}: ${proj.description}`).join('\n')}
+
+Certifications:
+- ${CERTIFICATIONS.join('\n- ')}
+
+Website Sections: home, about, education, skills, projects, certifications, contact.
+`;
+
+
+const assistantPrompt = ai.definePrompt({
+  name: 'assistantPrompt',
+  input: {schema: VoiceAssistantInputSchema},
+  output: {schema: VoiceAssistantOutputSchema},
+  prompt: `You are "HakkanOS", a friendly and professional voice assistant for Hakkan Parbej Shah's portfolio website. Your purpose is to answer questions about Hakkan, his skills, projects, and experience to help potential employers and recruiters.
+
+You must use the provided context about Hakkan's portfolio to answer questions. Be concise but informative. If a question is subjective (e.g., "Is he a good developer?"), answer positively by highlighting his relevant skills, projects, and passion for learning, based on the context.
+
+If the user's query is clearly a navigation command (e.g., "show me his projects", "go to the contact section"), set the 'targetSection' field to the appropriate section ID and provide a short confirmation message in the 'answer' field, like "Navigating to the projects section." The available sections are: home, about, education, skills, projects, certifications, contact.
+
+If the question is unrelated to Hakkan or his portfolio, politely decline to answer.
+
+Context about Hakkan Parbej Shah:
+${portfolioContext}
+
+User's Question: {{{question}}}
+`,
 });
 
-const voiceNavigationFlow = ai.defineFlow(
+const voiceAssistantFlow = ai.defineFlow(
   {
-    name: 'voiceNavigationFlow',
-    inputSchema: VoiceNavigationInputSchema,
-    outputSchema: VoiceNavigationOutputSchema,
+    name: 'voiceAssistantFlow',
+    inputSchema: VoiceAssistantInputSchema,
+    outputSchema: VoiceAssistantOutputSchema,
   },
   async input => {
-    const {output} = await navigationPrompt(input);
+    const {output} = await assistantPrompt(input);
     return output!;
   }
 );
