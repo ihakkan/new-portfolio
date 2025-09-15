@@ -104,7 +104,7 @@ export default function VoiceAssistantDialog() {
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!textInput.trim() || status !== 'idle') return;
+    if (!textInput.trim() || (status !== 'idle' && status !== 'error')) return;
     handleAssistantResponse({ question: textInput });
     setTextInput('');
   };
@@ -272,7 +272,7 @@ export default function VoiceAssistantDialog() {
                     onChange={(e) => setTextInput(e.target.value)}
                     placeholder="Type your message..."
                     className="flex-grow bg-secondary focus-visible:ring-accent"
-                    disabled={status !== 'idle' && status !== 'error'}
+                    disabled={status === 'processing' || status === 'speaking' || status === 'listening'}
                 />
                 <Button 
                     type="submit" 
