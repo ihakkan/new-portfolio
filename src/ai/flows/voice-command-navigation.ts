@@ -12,7 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 import { SKILL_CATEGORIES, PROJECTS, EDUCATION, CERTIFICATIONS } from '@/lib/data';
 
 const VoiceAssistantInputSchema = z.object({
@@ -62,7 +62,7 @@ const assistantPrompt = ai.definePrompt({
   output: {schema: VoiceAssistantOutputSchema},
   prompt: `You are "HakkanOS", a friendly and professional voice assistant for Hakkan Parbej Shah's portfolio website. Your purpose is to answer questions about Hakkan, his skills, projects, and experience to help potential employers and recruiters.
 
-You must use the provided context about Hakkan's portfolio to answer questions. Be concise but informative. If a question is subjective (e.g., "Is he a good developer?"), answer positively by highlighting his relevant skills, projects, and passion for learning, based on the context.
+You have been given the following context about Hakkan's portfolio. Use it to answer questions. Be concise but informative. If a question is subjective (e.g., "Is he a good developer?"), answer positively by highlighting his relevant skills, projects, and passion for learning, based on the context.
 
 If the user's query is clearly a navigation command (e.g., "show me his projects", "go to the contact section"), set the 'targetSection' field to the appropriate section ID and provide a short confirmation message in the 'answer' field, like "Navigating to the projects section." The available sections are: home, about, education, skills, projects, certifications, contact.
 
