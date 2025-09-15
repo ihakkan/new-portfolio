@@ -177,19 +177,6 @@ export default function VoiceAssistantDialog() {
     }
   };
 
-  const getMicIcon = () => {
-    switch (status) {
-      case 'listening':
-        return <Mic className="w-6 h-6 text-destructive animate-pulse" />;
-      case 'processing':
-        return <LoaderCircle className="w-6 h-6 animate-spin" />;
-       case 'speaking':
-        return <Voicemail className="w-6 h-6 text-accent" />;
-      default:
-        return <Mic className="w-6 h-6" />;
-    }
-  };
-
   const lastAssistantMessage = conversation.filter(t => t.speaker === 'assistant').pop()?.text || GREETING;
 
   return (
@@ -212,13 +199,20 @@ export default function VoiceAssistantDialog() {
       <div className="flex-grow flex flex-col justify-between py-4">
         {chatMode === 'voice' ? (
           <div className="flex flex-col items-center justify-center flex-grow text-center">
-            <AnimatedBotAvatar status={status} />
+            <div 
+              onClick={toggleListening}
+              className="cursor-pointer"
+              role="button"
+              aria-label="Activate voice assistant"
+            >
+              <AnimatedBotAvatar status={status} />
+            </div>
             <p className="mt-4 text-muted-foreground max-w-sm h-10">
               {status === 'processing' ? 'Thinking...' : lastAssistantMessage}
             </p>
           </div>
         ) : (
-          <ScrollArea className="flex-grow p-4 -mx-4">
+          <ScrollArea className="flex-grow p-4 -mx-4 h-full">
             <div className="space-y-6">
               {conversation.map((turn, index) => (
                 <div
@@ -270,37 +264,28 @@ export default function VoiceAssistantDialog() {
           </ScrollArea>
         )}
         
-        <div className="pt-4 border-t border-border/50">
-          <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={toggleListening}
-                className="w-10 h-10 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50 flex-shrink-0"
-                disabled={status === 'processing' || chatMode === 'text'}
-                aria-label={chatMode === 'voice' ? 'Use microphone' : 'Microphone disabled in text mode'}
-              >
-                {getMicIcon()}
-              </Button>
-              <Input 
-                  value={textInput}
-                  onChange={(e) => setTextInput(e.target.value)}
-                  placeholder={chatMode === 'voice' ? "Or type your message..." : "Type your message..."}
-                  className="flex-grow bg-secondary focus-visible:ring-accent"
-                  disabled={status !== 'idle' && status !== 'error'}
-              />
-              <Button 
-                  type="submit" 
-                  size="icon"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
-                  disabled={(status !== 'idle' && status !== 'error') || !textInput.trim()}
-                  aria-label="Send message"
-              >
-                  <Send className="w-5 h-5"/>
-              </Button>
-          </form>
-        </div>
+        {chatMode === 'text' && (
+          <div className="pt-4 border-t border-border/50">
+            <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
+                <Input 
+                    value={textInput}
+                    onChange={(e) => setTextInput(e.target.value)}
+                    placeholder="Type your message..."
+                    className="flex-grow bg-secondary focus-visible:ring-accent"
+                    disabled={status !== 'idle' && status !== 'error'}
+                />
+                <Button 
+                    type="submit" 
+                    size="icon"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
+                    disabled={(status !== 'idle' && status !== 'error') || !textInput.trim()}
+                    aria-label="Send message"
+                >
+                    <Send className="w-5 h-5"/>
+                </Button>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );
