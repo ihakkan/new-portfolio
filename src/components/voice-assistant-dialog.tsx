@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import AnimatedBotAvatar from './animated-bot-avatar';
 
 type Status = 'idle' | 'listening' | 'processing' | 'speaking' | 'error';
 type ChatMode = 'voice' | 'text';
@@ -49,7 +50,10 @@ export default function VoiceAssistantDialog() {
   };
 
   const speak = useCallback(async (text: string) => {
-    if (!text || chatMode !== 'voice') return;
+    if (!text || chatMode !== 'voice') {
+      setStatus('idle');
+      return;
+    };
     try {
       setStatus('speaking');
       const ttsResult = await textToSpeech({ text });
@@ -73,31 +77,23 @@ export default function VoiceAssistantDialog() {
         const result: VoiceAssistantOutput = await voiceAssistant(input);
         const { answer, targetSection } = result;
 
+        setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
+
         if (targetSection) {
           const element = document.getElementById(targetSection);
           if (element) element.scrollIntoView({ behavior: 'smooth' });
-          setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
-          if (chatMode === 'voice') {
-            await speak(answer);
-          } else {
-            setStatus('idle');
-          }
-        } else if (answer) {
-          setConversation(prev => [...prev, { speaker: 'assistant', text: answer }]);
-          await speak(answer);
-        } else {
-            const fallback = "Sorry, I didn't understand that. Please try again.";
-            setConversation(prev => [...prev, { speaker: 'assistant', text: fallback }]);
-            await speak(fallback);
         }
+        
+        await speak(answer);
+
       } catch (error) {
         console.error('Assistant error:', error);
-        setStatus('error');
         const errorMsg = 'Could not process your command.';
         setConversation(prev => [...prev, { speaker: 'assistant', text: errorMsg }]);
         toast({ title: 'Error', description: errorMsg, variant: 'destructive' });
+        await speak(errorMsg);
       }
-  }, [speak, toast, chatMode]);
+  }, [speak, toast]);
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,6 +183,8 @@ export default function VoiceAssistantDialog() {
     }
   };
 
+  const lastAssistantMessage = conversation.filter(t => t.speaker === 'assistant').pop()?.text || GREETING;
+
   return (
     <div className="flex flex-col h-[60vh] max-h-[500px]">
       <div className="flex items-center justify-center gap-4 pb-4 border-b border-border/50">
@@ -204,86 +202,98 @@ export default function VoiceAssistantDialog() {
           </Label>
       </div>
 
-      <ScrollArea className="flex-grow p-4 -mx-4 mt-4">
-        <div className="space-y-6">
-          {conversation.map((turn, index) => (
-            <div
-              key={index}
-              className={cn(
-                'flex items-start gap-3',
-                turn.speaker === 'user' ? 'justify-end' : 'justify-start'
-              )}
-            >
-              {turn.speaker === 'assistant' && (
-                <Avatar className="w-8 h-8 border-2 border-accent">
-                    <AvatarFallback className="bg-accent/20">
-                        <BrainCircuit className="w-5 h-5 text-accent"/>
-                    </AvatarFallback>
-                </Avatar>
-              )}
-              <div
-                className={cn(
-                  'max-w-[80%] rounded-xl px-4 py-2.5 text-sm',
-                  turn.speaker === 'user'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-secondary text-secondary-foreground'
-                )}
-              >
-                <p>{turn.text}</p>
-              </div>
-               {turn.speaker === 'user' && (
-                <Avatar className="w-8 h-8 border-2 border-primary">
-                    <AvatarFallback className="bg-primary/20">
-                        <User className="w-5 h-5 text-primary"/>
-                    </AvatarFallback>
-                </Avatar>
-              )}
-            </div>
-          ))}
-           {status === 'processing' && (
-             <div className="flex items-start gap-3 justify-start">
-                <Avatar className="w-8 h-8 border-2 border-accent">
-                    <AvatarFallback className="bg-accent/20">
-                        <BrainCircuit className="w-5 h-5 text-accent"/>
-                    </AvatarFallback>
-                </Avatar>
-                <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-sm bg-secondary text-secondary-foreground">
-                    <LoaderCircle className="w-5 h-5 animate-spin"/>
+      <div className="flex-grow flex flex-col justify-between py-4">
+        {chatMode === 'voice' ? (
+          <div className="flex flex-col items-center justify-center flex-grow text-center">
+            <AnimatedBotAvatar status={status} />
+            <p className="mt-4 text-muted-foreground max-w-sm h-10">
+              {status === 'processing' ? 'Thinking...' : lastAssistantMessage}
+            </p>
+          </div>
+        ) : (
+          <ScrollArea className="flex-grow p-4 -mx-4">
+            <div className="space-y-6">
+              {conversation.map((turn, index) => (
+                <div
+                  key={index}
+                  className={cn(
+                    'flex items-start gap-3',
+                    turn.speaker === 'user' ? 'justify-end' : 'justify-start'
+                  )}
+                >
+                  {turn.speaker === 'assistant' && (
+                    <Avatar className="w-8 h-8 border-2 border-accent">
+                        <AvatarFallback className="bg-accent/20">
+                            <BrainCircuit className="w-5 h-5 text-accent"/>
+                        </AvatarFallback>
+                    </Avatar>
+                  )}
+                  <div
+                    className={cn(
+                      'max-w-[80%] rounded-xl px-4 py-2.5 text-sm',
+                      turn.speaker === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-secondary text-secondary-foreground'
+                    )}
+                  >
+                    <p>{turn.text}</p>
+                  </div>
+                   {turn.speaker === 'user' && (
+                    <Avatar className="w-8 h-8 border-2 border-primary">
+                        <AvatarFallback className="bg-primary/20">
+                            <User className="w-5 h-5 text-primary"/>
+                        </AvatarFallback>
+                    </Avatar>
+                  )}
                 </div>
+              ))}
+               {status === 'processing' && (
+                 <div className="flex items-start gap-3 justify-start">
+                    <Avatar className="w-8 h-8 border-2 border-accent">
+                        <AvatarFallback className="bg-accent/20">
+                            <BrainCircuit className="w-5 h-5 text-accent"/>
+                        </AvatarFallback>
+                    </Avatar>
+                    <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-sm bg-secondary text-secondary-foreground">
+                        <LoaderCircle className="w-5 h-5 animate-spin"/>
+                    </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </ScrollArea>
-      <div className="pt-4 border-t border-border/50">
-        <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              onClick={toggleListening}
-              className="w-10 h-10 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50 flex-shrink-0"
-              disabled={status === 'processing' || chatMode === 'text'}
-              aria-label={chatMode === 'voice' ? 'Use microphone' : 'Microphone disabled in text mode'}
-            >
-              {getMicIcon()}
-            </Button>
-            <Input 
-                value={textInput}
-                onChange={(e) => setTextInput(e.target.value)}
-                placeholder={chatMode === 'voice' ? "Or type your message..." : "Type your message..."}
-                className="flex-grow bg-secondary focus-visible:ring-accent"
-                disabled={status !== 'idle'}
-            />
-            <Button 
-                type="submit" 
+          </ScrollArea>
+        )}
+        
+        <div className="pt-4 border-t border-border/50">
+          <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="ghost"
                 size="icon"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
-                disabled={status !== 'idle' || !textInput.trim()}
-                aria-label="Send message"
-            >
-                <Send className="w-5 h-5"/>
-            </Button>
-        </form>
+                onClick={toggleListening}
+                className="w-10 h-10 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50 flex-shrink-0"
+                disabled={status === 'processing' || chatMode === 'text'}
+                aria-label={chatMode === 'voice' ? 'Use microphone' : 'Microphone disabled in text mode'}
+              >
+                {getMicIcon()}
+              </Button>
+              <Input 
+                  value={textInput}
+                  onChange={(e) => setTextInput(e.target.value)}
+                  placeholder={chatMode === 'voice' ? "Or type your message..." : "Type your message..."}
+                  className="flex-grow bg-secondary focus-visible:ring-accent"
+                  disabled={status !== 'idle' && status !== 'error'}
+              />
+              <Button 
+                  type="submit" 
+                  size="icon"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
+                  disabled={(status !== 'idle' && status !== 'error') || !textInput.trim()}
+                  aria-label="Send message"
+              >
+                  <Send className="w-5 h-5"/>
+              </Button>
+          </form>
+        </div>
       </div>
     </div>
   );
