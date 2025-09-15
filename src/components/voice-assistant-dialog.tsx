@@ -31,7 +31,23 @@ export default function VoiceAssistantDialog() {
   const [chatMode, setChatMode] = useState<ChatMode>('voice');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  const scrollToBottom = () => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  };
+
+  useEffect(() => {
+    if (chatMode === 'text') {
+      scrollToBottom();
+    }
+  }, [conversation, status, chatMode]);
 
   const stopSpeaking = useCallback(() => {
      if (audioRef.current && !audioRef.current.paused) {
@@ -196,7 +212,7 @@ export default function VoiceAssistantDialog() {
           </Label>
       </div>
 
-      <div className="flex-grow flex flex-col justify-between py-4">
+      <div className="flex-grow flex flex-col py-4 min-h-0">
         {chatMode === 'voice' ? (
           <div className="flex flex-col items-center justify-center flex-grow text-center">
             <div 
@@ -212,7 +228,7 @@ export default function VoiceAssistantDialog() {
             </p>
           </div>
         ) : (
-          <ScrollArea className="flex-grow p-4 -mx-4 h-full">
+          <ScrollArea className="flex-grow p-4 -mx-4" ref={scrollAreaRef}>
             <div className="space-y-6">
               {conversation.map((turn, index) => (
                 <div
@@ -265,7 +281,7 @@ export default function VoiceAssistantDialog() {
         )}
         
         {chatMode === 'text' && (
-          <div className="pt-4 border-t border-border/50">
+          <div className="mt-auto pt-4 border-t border-border/50">
             <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
                 <Input 
                     value={textInput}
@@ -278,7 +294,7 @@ export default function VoiceAssistantDialog() {
                     type="submit" 
                     size="icon"
                     className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
-                    disabled={(status !== 'idle' && status !== 'error') || !textInput.trim()}
+                    disabled={status !== 'idle' && status !== 'error' || !textInput.trim()}
                     aria-label="Send message"
                 >
                     <Send className="w-5 h-5"/>
