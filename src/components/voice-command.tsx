@@ -80,8 +80,8 @@ export default function VoiceCommandButton() {
       };
 
       recognition.onerror = (event) => {
-        console.error('Speech recognition error:', event.error);
         if (event.error !== 'aborted') {
+            console.error('Speech recognition error:', event.error);
             if (event.error === 'no-speech' || event.error === 'audio-capture') {
                 toast({ title: 'No speech detected', description: 'Please try again.', variant: 'destructive' });
             } else {
