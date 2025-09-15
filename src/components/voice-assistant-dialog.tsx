@@ -2,13 +2,14 @@
 // @ts-nocheck
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Mic, LoaderCircle, BrainCircuit, User } from 'lucide-react';
+import { Mic, LoaderCircle, BrainCircuit, User, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { voiceAssistant, VoiceAssistantInput, VoiceAssistantOutput } from '@/ai/flows/voice-command-navigation';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'listening' | 'processing' | 'speaking' | 'error';
@@ -22,6 +23,7 @@ const GREETING = "Hi! What do you want to know about Hakkan? Just ask me.";
 export default function VoiceAssistantDialog() {
   const [status, setStatus] = useState<Status>('idle');
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
+  const [textInput, setTextInput] = useState('');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
@@ -72,6 +74,13 @@ export default function VoiceAssistantDialog() {
         toast({ title: 'Error', description: errorMsg, variant: 'destructive' });
       }
   }, [speak, toast]);
+  
+  const handleTextSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!textInput.trim() || status !== 'idle') return;
+    handleAssistantResponse({ question: textInput });
+    setTextInput('');
+  };
 
   useEffect(() => {
     // Greet the user when the component mounts
@@ -147,11 +156,13 @@ export default function VoiceAssistantDialog() {
   const getMicIcon = () => {
     switch (status) {
       case 'listening':
-        return <Mic className="w-8 h-8 text-destructive animate-pulse" />;
+        return <Mic className="w-6 h-6 text-destructive animate-pulse" />;
       case 'processing':
-        return <LoaderCircle className="w-8 h-8 animate-spin" />;
+        return <LoaderCircle className="w-6 h-6 animate-spin" />;
+       case 'speaking':
+        return <Mic className="w-6 h-6" />;
       default:
-        return <Mic className="w-8 h-8" />;
+        return <Mic className="w-6 h-6" />;
     }
   };
 
@@ -193,18 +204,48 @@ export default function VoiceAssistantDialog() {
               )}
             </div>
           ))}
+           {status === 'processing' && (
+             <div className="flex items-start gap-3 justify-start">
+                <Avatar className="w-8 h-8 border-2 border-accent">
+                    <AvatarFallback className="bg-accent/20">
+                        <BrainCircuit className="w-5 h-5 text-accent"/>
+                    </AvatarFallback>
+                </Avatar>
+                <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-sm bg-secondary text-secondary-foreground">
+                    <LoaderCircle className="w-5 h-5 animate-spin"/>
+                </div>
+            </div>
+          )}
         </div>
       </ScrollArea>
-      <div className="flex justify-center items-center pt-4 border-t border-border/50">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleListening}
-          className="w-16 h-16 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50"
-          disabled={status === 'processing' || status === 'speaking'}
-        >
-          {getMicIcon()}
-        </Button>
+      <div className="pt-4 border-t border-border/50">
+        <form onSubmit={handleTextSubmit} className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={toggleListening}
+              className="w-10 h-10 rounded-full bg-secondary hover:bg-accent/20 text-muted-foreground hover:text-accent disabled:opacity-50 flex-shrink-0"
+              disabled={status === 'processing'}
+            >
+              {getMicIcon()}
+            </Button>
+            <Input 
+                value={textInput}
+                onChange={(e) => setTextInput(e.target.value)}
+                placeholder="Type your message..."
+                className="flex-grow bg-secondary focus-visible:ring-accent"
+                disabled={status !== 'idle'}
+            />
+            <Button 
+                type="submit" 
+                size="icon"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 flex-shrink-0"
+                disabled={status !== 'idle' || !textInput.trim()}
+            >
+                <Send className="w-5 h-5"/>
+            </Button>
+        </form>
       </div>
     </div>
   );
