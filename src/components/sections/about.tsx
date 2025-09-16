@@ -47,11 +47,6 @@ export default function About() {
                 ))}
               </div>
             </div>
-             <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground group !mt-8">
-                <a href="/Hakkan_Parbej_Shah_Resume.pdf" download>
-                  Download Resume <DownloadCloud className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-                </a>
-            </Button>
           </div>
           <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto">
             <motion.div
