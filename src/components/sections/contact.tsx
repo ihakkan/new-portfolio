@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { sendEmail } from '@/app/actions/send-email';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -36,14 +37,23 @@ export default function Contact() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    // Simulate server action
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    console.log(values);
-    toast({
-      title: 'Message Sent!',
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    form.reset();
+    
+    const result = await sendEmail(values);
+
+    if (result.success) {
+        toast({
+            title: 'Message Sent!',
+            description: "Thanks for reaching out. I'll get back to you soon.",
+        });
+        form.reset();
+    } else {
+        toast({
+            title: 'Error Sending Message',
+            description: result.error || 'Something went wrong. Please try again.',
+            variant: 'destructive',
+        });
+    }
+
     setIsSubmitting(false);
   }
 
