@@ -59,7 +59,7 @@ export default function Contact() {
         <h2 className="text-3xl sm:text-4xl font-headline font-bold mb-4">
           <span className="text-accent glow-sm">06.</span> Get In Touch
         </h2>
-        <p className="max-w-2xl mx-auto text-muted-foreground mb-12">
+        <p className="max-w-2xl mx-auto text-muted-foreground mb-12 text-base md:text-lg">
           Have a project in mind, want to collaborate, or just want to say hi? My inbox is always open.
         </p>
 
@@ -109,7 +109,7 @@ export default function Contact() {
             <div className="text-center">
                 <Button 
                     type="submit" 
-                    className="group bg-primary text-primary-foreground px-8 py-6 rounded-md font-medium transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+                    className="group bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-6 rounded-md font-medium transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
                     disabled={isSubmitting}
                 >
                 {isSubmitting ? 'Sending...' : 'Send Message'}

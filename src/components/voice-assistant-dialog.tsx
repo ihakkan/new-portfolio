@@ -291,7 +291,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
         : text;
 
     return (
-        <div className="mt-4 text-muted-foreground max-w-sm text-center min-h-[4rem] flex items-center justify-center">
+        <div className="mt-4 text-muted-foreground max-w-sm text-center min-h-[4rem] flex items-center justify-center px-4">
             <AnimatePresence mode="wait">
                 <motion.p
                     key={status === 'speaking' ? currentSentenceIndex : text}
@@ -308,9 +308,9 @@ export default function VoiceAssistantDialog({ setOpen }) {
 };
 
   return (
-    <div className="flex flex-col h-[60vh] max-h-[500px]">
+    <div className="flex flex-col h-[70vh] sm:h-[60vh] max-h-[600px] sm:max-h-[500px]">
       <div className="flex items-center justify-center gap-4 pb-4 border-b border-border/50">
-          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer', chatMode === 'voice' ? 'text-accent' : 'text-muted-foreground')}>
+          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer text-sm sm:text-base', chatMode === 'voice' ? 'text-accent' : 'text-muted-foreground')}>
               <Voicemail className="w-5 h-5"/> Voice
           </Label>
           <Switch
@@ -319,7 +319,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
             onCheckedChange={handleModeChange}
             aria-label="Toggle chat mode"
           />
-          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer', chatMode === 'text' ? 'text-accent' : 'text-muted-foreground')}>
+          <Label htmlFor="chat-mode" className={cn('flex items-center gap-2 cursor-pointer text-sm sm:text-base', chatMode === 'text' ? 'text-accent' : 'text-muted-foreground')}>
               <MessageSquare className="w-5 h-5"/> Text
           </Label>
       </div>
@@ -401,7 +401,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
                     onChange={(e) => setTextInput(e.target.value)}
                     placeholder="Type your message..."
                     className="flex-grow bg-secondary focus-visible:ring-accent"
-                    disabled={status === 'processing' || status === 'speaking' || status === 'listening'}
+                    disabled={status !== 'idle' && status !== 'error'}
                 />
                 <Button 
                     type="submit" 
