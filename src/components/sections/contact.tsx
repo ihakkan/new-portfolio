@@ -109,7 +109,8 @@ export default function Contact() {
             <div className="text-center">
                 <Button 
                     type="submit" 
-                    className="group bg-primary text-primary-foreground px-6 py-3 sm:px-8 sm:py-6 rounded-md font-medium transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30"
+                    size="lg"
+                    className="group bg-primary text-primary-foreground rounded-md font-medium transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 w-full sm:w-auto"
                     disabled={isSubmitting}
                 >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
