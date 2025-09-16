@@ -6,6 +6,8 @@ import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { DownloadCloud } from 'lucide-react';
+import { LANGUAGES } from '@/lib/data';
+import { Badge } from '@/components/ui/badge';
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,13 +29,24 @@ export default function About() {
             </h2>
             <div className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-              I'm a B.Tech CSE student who loves building web applications that are not only creative but also scalable and secure. I have a solid understanding of Data Structures, Algorithms, and Object-Oriented Programming, and I enjoy working on both frontend and backend development using technologies like HTML, CSS, JavaScript, React.js, Next.js, Node.js, and Python.
+                Hello! I'm a full-stack developer with a mission: to build digital experiences that are not just functional, but fascinating. My journey into code started with a deep curiosity for how things work, and it has evolved into a passion for crafting scalable, secure, and creative web applications.
               </p>
               <p>
-              I've also worked with databases such as MongoDB and Redis, and I'm comfortable working in Agile environments where I take part in analysis, coding, testing, and deployment. My projects show my skills in AI/ML integration, UI/UX design, and performance optimization. I enjoy solving problems, leading teams when needed, and learning new technologies to create impactful user experiences.
+                From architecting robust backends with Node.js and Python to designing pixel-perfect frontends with React and Next.js, I thrive on turning complex problems into elegant solutions. I'm fluent in the languages of data structures, algorithms, and databases like MongoDB and PostgreSQL. But more than that, I speak the language of user experience, always striving to create interfaces that are intuitive and impactful. I'm also diving deep into the world of AI, integrating intelligent features with Gemini and other modern tools to build the web of tomorrow.
               </p>
             </div>
-             <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground group">
+            <div className="space-y-4">
+              <h3 className="font-headline text-xl text-foreground">Languages I Speak</h3>
+              <div className="flex flex-wrap gap-4">
+                {LANGUAGES.map((lang) => (
+                  <Badge key={lang.name} variant="secondary" className="flex items-center gap-2 text-base bg-secondary/50 text-accent font-code px-4 py-2">
+                     <lang.icon className="h-4 w-4" />
+                     {lang.name}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+             <Button asChild variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground group !mt-8">
                 <a href="/Hakkan_Parbej_Shah_Resume.pdf" download>
                   Download Resume <DownloadCloud className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
                 </a>

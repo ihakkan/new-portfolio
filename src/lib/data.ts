@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, GraduationCap, Award, Languages } from 'lucide-react';
+import { Github, Linkedin, Twitter, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
 export const NAV_LINKS = [
@@ -170,7 +170,7 @@ export const CERTIFICATIONS = [
 ];
 
 export const LANGUAGES = [
-    { name: 'English', icon: Languages },
-    { name: 'Hindi', icon: Languages },
-    { name: 'Bengali', icon: Languages }
+  { name: 'English', icon: Languages },
+  { name: 'Hindi', icon: Languages },
+  { name: 'Bengali', icon: Languages },
 ];
