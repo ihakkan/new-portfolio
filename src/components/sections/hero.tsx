@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import TypingEffect from '@/components/typing-effect';
+import { SOCIAL_LINKS } from '@/lib/data';
 
 export default function Hero() {
   const roles = [
@@ -35,6 +36,20 @@ export default function Hero() {
             </Button>
           </Link>
         </div>
+        <div className="flex justify-center gap-6 mt-8">
+            {SOCIAL_LINKS.map((social) => (
+              <Link
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="text-muted-foreground transition-colors hover:text-accent"
+              >
+                <social.icon className="h-7 w-7" />
+              </Link>
+            ))}
+          </div>
       </div>
     </section>
   );
