@@ -11,7 +11,9 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
-  SheetClose
+  SheetClose,
+  SheetTitle,
+  SheetHeader,
 } from "@/components/ui/sheet"
 
 export default function Header() {
@@ -78,11 +80,11 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <VoiceCommandButton />
           <Link
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, '#contact')}
+            href="/Hakkan_Parbej_Shah_Resume.pdf"
+            download
             className="hidden sm:inline-block bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium transition-transform hover:scale-105 hover:bg-primary/90"
           >
-            Get In Touch
+            Download Resume
           </Link>
            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -91,6 +93,9 @@ export default function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="bg-background/90 backdrop-blur-lg border-l-border/50 w-[250px] sm:w-[300px]">
+               <SheetHeader>
+                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+               </SheetHeader>
                <nav className="flex flex-col items-center justify-center h-full gap-8">
                 {NAV_LINKS.map((link) => (
                   <SheetClose asChild key={link.href}>
