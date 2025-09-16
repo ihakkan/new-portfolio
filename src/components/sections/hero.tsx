@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import TypingEffect from '@/components/typing-effect';
 import { SOCIAL_LINKS } from '@/lib/data';
+import { DownloadCloud } from 'lucide-react';
 
 export default function Hero() {
   const roles = [
@@ -30,11 +31,11 @@ export default function Hero() {
               View My Work
             </Button>
           </Link>
-          <Link href="#contact">
-            <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-transform hover:scale-105">
-              Get In Touch
-            </Button>
-          </Link>
+          <Button asChild size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-transform hover:scale-105 group">
+            <a href="/Hakkan_Parbej_Shah_Resume.pdf" download>
+                Download Resume <DownloadCloud className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </Button>
         </div>
         <div className="flex justify-center gap-6 mt-8">
             {SOCIAL_LINKS.map((social) => (

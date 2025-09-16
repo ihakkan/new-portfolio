@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
 export const NAV_LINKS = [
@@ -11,6 +11,11 @@ export const NAV_LINKS = [
 ];
 
 export const SOCIAL_LINKS = [
+  {
+    name: 'Mail',
+    href: 'mailto:hakkanparbej@gmail.com',
+    icon: Mail,
+  },
   {
     name: 'GitHub',
     href: 'https://github.com/hakkanparbej',
