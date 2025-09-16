@@ -36,11 +36,37 @@ export default function VoiceAssistantDialog({ setOpen }) {
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
   const [textInput, setTextInput] = useState('');
   const [chatMode, setChatMode] = useState<ChatMode>('voice');
-  const [currentSpokenText, setCurrentSpokenText] = useState(GREETING);
+  const [currentSpokenText, setCurrentSpokenText] = useState('');
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const savedConversation = localStorage.getItem('hakkanOS-conversation');
+      if (savedConversation && JSON.parse(savedConversation).length > 0) {
+        setConversation(JSON.parse(savedConversation));
+        setCurrentSpokenText(GREETING);
+      } else {
+        const initialConversation = [{ speaker: 'assistant', text: GREETING }];
+        setConversation(initialConversation);
+        setCurrentSpokenText(GREETING);
+      }
+    } catch (error) {
+      console.error('Failed to load conversation from localStorage', error);
+      const initialConversation = [{ speaker: 'assistant', text: GREETING }];
+      setConversation(initialConversation);
+      setCurrentSpokenText(GREETING);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (conversation.length > 0) {
+      localStorage.setItem('hakkanOS-conversation', JSON.stringify(conversation));
+    }
+  }, [conversation]);
+
 
   const scrollToBottom = () => {
     if (scrollAreaRef.current) {
@@ -73,6 +99,9 @@ export default function VoiceAssistantDialog({ setOpen }) {
     if (chatMode !== newMode) {
         setChatMode(newMode);
         stopSpeaking();
+        if (newMode === 'voice') {
+          setCurrentSpokenText(conversation[conversation.length - 1]?.text || GREETING);
+        }
     }
   };
 
@@ -161,12 +190,13 @@ export default function VoiceAssistantDialog({ setOpen }) {
   };
 
   useEffect(() => {
-    const greetUser = async () => {
-        setConversation([{ speaker: 'assistant', text: GREETING }]);
-        await speak(GREETING);
-    };
-    greetUser();
-
+    const isFirstTime = !localStorage.getItem('hakkanOS-conversation');
+    if (isFirstTime) {
+      speak(GREETING);
+    } else {
+      setCurrentSpokenText(GREETING);
+    }
+    
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
@@ -389,3 +419,5 @@ export default function VoiceAssistantDialog({ setOpen }) {
     </div>
   );
 }
+
+    
