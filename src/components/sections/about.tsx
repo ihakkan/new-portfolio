@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { DownloadCloud } from 'lucide-react';
 import { LANGUAGES } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,14 +54,29 @@ export default function About() {
             </Button>
           </div>
           <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto">
-             <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl"></div>
+            <motion.div
+              className="absolute inset-0 bg-primary/20 rounded-full blur-2xl"
+              animate={{
+                scale: [1, 1.1, 1],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            ></motion.div>
+            <motion.div
+              className="absolute inset-0 rounded-full border-2 border-accent/50"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+            ></motion.div>
              <Image
                 src="https://picsum.photos/seed/42/400/400"
                 alt="Hakkan Parbej Shah"
                 width={400}
                 height={400}
                 data-ai-hint="portrait man"
-                className="rounded-full object-cover border-4 border-accent/50 p-1 relative z-10"
+                className="rounded-full object-cover border-4 border-accent/80 p-1 relative z-10"
              />
           </div>
         </div>
