@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="section-container border-t border-border/50 py-8">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="text-center sm:text-left">
-            <p className="font-headline text-lg glow-sm text-accent">HakkanOS</p>
+            <p className="font-headline text-lg glow-sm text-accent">Thank you for visiting</p>
             <p className="text-sm text-muted-foreground">
               &copy; {currentYear} Hakkan Parbej Shah. All rights reserved.
             </p>
