@@ -55,13 +55,15 @@ export default function VoiceCommandButton() {
         <Tooltip>
           <TooltipTrigger asChild>
             <DialogTrigger asChild>
-              <Button
+               <Button
                 variant="ghost"
                 size="icon"
-                className="text-muted-foreground hover:text-accent hover:bg-accent/10 relative"
+                className="text-muted-foreground hover:text-accent hover:bg-accent/10 relative group"
                 aria-label="Use voice command"
               >
-                <Mic className="w-5 h-5" />
+                <Mic className="w-5 h-5 transition-transform group-hover:scale-110" />
+                <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-accent animate-ping group-hover:animate-none"></span>
+                 <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-accent"></span>
               </Button>
             </DialogTrigger>
           </TooltipTrigger>
@@ -76,7 +78,6 @@ export default function VoiceCommandButton() {
             <Bot className="w-6 h-6" /> HakkanOS Assistant
           </DialogTitle>
         </DialogHeader>
-        {/* The dialog content is rendered conditionally to ensure it has access to window APIs */}
         {open && <VoiceAssistantDialog setOpen={setOpen} />}
       </DialogContent>
     </Dialog>
