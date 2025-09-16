@@ -55,7 +55,7 @@ export default function Header() {
       )}
     >
       <div className="section-container flex justify-between items-center">
-        <Link href="/" className="font-headline text-2xl text-accent glow-sm transition-transform hover:scale-105">
+        <Link href="/" className="font-logo text-2xl tracking-widest text-accent glow-sm transition-transform hover:scale-105">
           Hakkan
         </Link>
         <nav className="hidden md:flex items-center gap-1 bg-secondary/50 border border-border p-1 rounded-full">
