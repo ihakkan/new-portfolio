@@ -41,6 +41,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+  const silenceTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     try {
@@ -150,6 +151,8 @@ export default function VoiceAssistantDialog({ setOpen }) {
   }, [toast, chatMode, status]);
 
   const handleAssistantResponse = useCallback(async (input: VoiceAssistantInput) => {
+      if (status === 'processing') return; // Prevent multiple requests
+      
       setConversation((prev) => [...prev, { speaker: 'user', text: input.question }]);
       setStatus('processing');
       setCurrentSpokenText('Thinking...');
@@ -180,7 +183,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
         toast({ title: 'Error', description: errorMsg, variant: 'destructive' });
         await speak(errorMsg);
       }
-  }, [speak, toast, setOpen]);
+  }, [speak, toast, setOpen, status]);
   
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,21 +203,35 @@ export default function VoiceAssistantDialog({ setOpen }) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.continuous = false;
+      recognition.continuous = true; // Listen continuously
       recognition.lang = 'en-US';
-      recognition.interimResults = false;
+      recognition.interimResults = true; // Get interim results
+
+      let finalTranscript = '';
 
       recognition.onresult = (event) => {
-        const command = event.results[0][0].transcript;
-        if (command.trim()) {
-            handleAssistantResponse({ question: command });
-        } else {
-            if (status === 'listening') setStatus('idle');
+        // Clear the silence timeout
+        if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
+
+        let interimTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
         }
+        
+        // You can display interimTranscript if you want live feedback
+        
+        // Set a timeout to stop if user pauses
+        silenceTimeoutRef.current = setTimeout(() => {
+            recognition.stop();
+        }, 1000); // 1 second of silence
       };
 
       recognition.onerror = (event) => {
-        if (event.error !== 'aborted') {
+        if (event.error !== 'aborted' && event.error !== 'no-speech') {
           console.error('Speech recognition error:', event.error);
           toast({ title: 'Recognition Error', description: 'Could not hear you. Please try again.', variant: 'destructive' });
           setStatus('error');
@@ -222,7 +239,16 @@ export default function VoiceAssistantDialog({ setOpen }) {
       };
       
       recognition.onend = () => {
-        if (status === 'listening') setStatus('idle');
+        if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
+
+        if (status === 'listening') {
+             if (finalTranscript.trim()) {
+                handleAssistantResponse({ question: finalTranscript.trim() });
+            } else {
+                setStatus('idle');
+            }
+        }
+        finalTranscript = ''; // Reset for next time
       };
 
       recognitionRef.current = recognition;
@@ -240,6 +266,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
       if(audioRef.current) {
         audioRef.current.pause();
       }
+      if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -254,9 +281,14 @@ export default function VoiceAssistantDialog({ setOpen }) {
 
     if (status === 'listening') {
       recognitionRef.current.stop();
-      setStatus('idle');
+      // onend will handle status change
     } else if (status === 'speaking' && audioRef.current) {
       stopSpeaking();
+      // After stopping speech, immediately start listening
+      setTimeout(() => {
+          recognitionRef.current.start();
+          setStatus('listening');
+      }, 100);
     } else if (status === 'idle' || status === 'error') {
       recognitionRef.current.start();
       setStatus('listening');
