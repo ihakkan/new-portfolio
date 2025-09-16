@@ -1,7 +1,15 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import TypingEffect from '@/components/typing-effect';
 
 export default function Hero() {
+  const roles = [
+    'Full-Stack Developer',
+    'UI/UX Designer',
+    'AI Enthusiast',
+    'Problem Solver',
+  ];
+
   return (
     <section
       id="home"
@@ -12,9 +20,9 @@ export default function Hero() {
           <span className="text-accent hover:animate-text-glitch inline-block">Hakkan</span>{' '}
           <span className="text-foreground">Parbej Shah</span>
         </h1>
-        <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto mb-8">
-          Full-Stack Developer & UI/UX Designer crafting futuristic experiences for the web.
-        </p>
+        <div className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto mb-8 h-8">
+          <TypingEffect texts={roles} />
+        </div>
         <div className="flex justify-center gap-4">
           <Link href="#projects">
             <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform hover:scale-105">
