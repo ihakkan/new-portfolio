@@ -29,10 +29,10 @@ export default function About() {
             </h2>
             <div className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-                Hello! I'm a full-stack developer with a mission: to build digital experiences that are not just functional, but fascinating. My journey into code started with a deep curiosity for how things work, and it has evolved into a passion for crafting scalable, secure, and creative web applications.
+                Hello there! I'm a digital craftsman and full-stack developer on a quest to build things for the web that feel like magic. My journey into code wasn't just a career choice; it was the answer to a lifelong curiosity about how the digital world works. Now, I channel that passion into building beautiful, scalable, and seriously secure applications.
               </p>
               <p>
-                From architecting robust backends with Node.js and Python to designing pixel-perfect frontends with React and Next.js, I thrive on turning complex problems into elegant solutions. I'm fluent in the languages of data structures, algorithms, and databases like MongoDB and PostgreSQL. But more than that, I speak the language of user experience, always striving to create interfaces that are intuitive and impactful. I'm also diving deep into the world of AI, integrating intelligent features with Gemini and other modern tools to build the web of tomorrow.
+                From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with React and Next.js, my happy place is in turning chaotic problems into clean, elegant code. I speak the languages of data structures, algorithms, and databases, but my real specialty is translating human ideas into intuitive, impactful digital experiences. I'm currently leveling up my skills by diving headfirst into the world of AI, using tools like Gemini to build the intelligent web of tomorrow.
               </p>
             </div>
             <div className="space-y-4">
