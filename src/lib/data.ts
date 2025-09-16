@@ -3,9 +3,9 @@ import { PlaceHolderImages } from './placeholder-images';
 
 export const NAV_LINKS = [
   { name: 'About', href: '#about' },
-  { name: 'Education', href: '#education'},
-  { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Education', href: '#education'},
   { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];

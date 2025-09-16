@@ -11,9 +11,9 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-between">
       <Hero />
       <About />
-      <Education />
-      <Skills />
       <Projects />
+      <Skills />
+      <Education />
       <Certifications />
       <Contact />
     </main>
