@@ -14,6 +14,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.2,
+      delayChildren: 0.1,
     },
   },
 };
@@ -24,7 +25,8 @@ const itemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.6,
+      ease: 'easeOut',
     },
   },
 };
@@ -43,7 +45,7 @@ export default function About() {
         variants={containerVariants}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-          <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto lg:mx-0">
+          <motion.div variants={itemVariants} className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto lg:mx-0">
             <motion.div
               className="absolute inset-0 bg-primary/20 rounded-full blur-2xl"
               animate={{
@@ -60,17 +62,15 @@ export default function About() {
               animate={{ rotate: 360 }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
             ></motion.div>
-             <motion.div variants={itemVariants}>
-                <Image
-                    src="https://picsum.photos/seed/42/400/400"
-                    alt="Hakkan Parbej Shah"
-                    width={400}
-                    height={400}
-                    data-ai-hint="portrait man"
-                    className="rounded-full object-cover border-4 border-accent/80 p-1 relative z-10"
-                />
-             </motion.div>
-          </div>
+             <Image
+                src="https://picsum.photos/seed/42/400/400"
+                alt="Hakkan Parbej Shah"
+                width={400}
+                height={400}
+                data-ai-hint="portrait man"
+                className="rounded-full object-cover border-4 border-accent/80 p-1 relative z-10"
+            />
+          </motion.div>
           <div className="lg:col-span-2 space-y-6">
             <motion.h2 variants={itemVariants} className="text-3xl sm:text-4xl font-headline font-bold">
               <span className="text-accent glow-sm">01.</span> About Me

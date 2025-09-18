@@ -15,24 +15,36 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 type Project = typeof PROJECTS[0];
 
-const ProjectCard = ({ project, onViewDetails }: { project: Project, onViewDetails: (project: Project) => void; }) => {
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: 'easeOut',
+    }
+  },
+};
+
+const ProjectCard = ({ project, onViewDetails, custom }: { project: Project, onViewDetails: (project: Project) => void; custom: number; }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
+  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 20 });
+  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 20 });
 
   const rotateX = useTransform(
     mouseYSpring,
     [-0.5, 0.5],
-    ["10deg", "-10deg"]
+    ["12deg", "-12deg"]
   );
   const rotateY = useTransform(
     mouseXSpring,
     [-0.5, 0.5],
-    ["-10deg", "10deg"]
+    ["-12deg", "12deg"]
   );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
@@ -54,6 +66,8 @@ const ProjectCard = ({ project, onViewDetails }: { project: Project, onViewDetai
     y.set(0);
   };
 
+  const isVisible = useOnScreen(ref);
+
   return (
     <motion.div
         ref={ref}
@@ -65,6 +79,10 @@ const ProjectCard = ({ project, onViewDetails }: { project: Project, onViewDetai
             transformStyle: "preserve-3d",
         }}
         className="relative h-full"
+        custom={custom}
+        initial="hidden"
+        animate={isVisible ? "visible" : "hidden"}
+        variants={cardVariants}
     >
       <Card
         className="bg-card/50 backdrop-blur-sm border-border/50 overflow-hidden transition-all duration-300 h-full flex flex-col relative w-full"
@@ -123,31 +141,41 @@ export default function Projects() {
   const isVisible = useOnScreen(ref);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
   return (
     <>
       <section id="projects" className="py-24 sm:py-32 bg-background/50">
-        <div
+        <motion.div
           ref={ref}
-          className={cn(
-            'section-container transition-all duration-700 ease-in-out',
-            isVisible ? 'opacity-100' : 'opacity-0'
-          )}
+          className={'section-container'}
+          initial="hidden"
+          animate={isVisible ? 'visible' : 'hidden'}
+          variants={containerVariants}
         >
-          <div className="text-center mb-16">
+          <motion.div variants={cardVariants} className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-headline font-bold">
               <span className="text-accent glow-sm">02.</span> My Projects
             </h2>
             <p className="max-w-2xl mx-auto text-muted-foreground mt-4">
               A selection of projects where I've turned complex ideas into reality.
             </p>
-          </div>
+          </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style={{ perspective: "1000px"}}>
             {PROJECTS.map((project, index) => (
-                <ProjectCard key={index} project={project} onViewDetails={setSelectedProject} />
+                <ProjectCard key={index} project={project} onViewDetails={setSelectedProject} custom={index} />
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
