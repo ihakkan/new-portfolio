@@ -18,17 +18,17 @@ export const SOCIAL_LINKS = [
   },
   {
     name: 'GitHub',
-    href: 'https://github.com/hakkanparbej',
+    href: 'https://github.com/HakkanShah',
     icon: Github,
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/hakkanparbej',
+    href: 'https://linkedin.com/in/hakkan',
     icon: Linkedin,
   },
   {
     name: 'Twitter',
-    href: 'https://twitter.com/hakkanparbej',
+    href: 'https://twitter.com/hakkanshah',
     icon: Twitter,
   },
 ];

@@ -60,7 +60,7 @@ export default function Certifications() {
         </div>
         <div className="text-center mt-12">
             <Button asChild variant="link" className="text-accent text-lg">
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://drive.google.com/drive/folders/1YqcvjkGrCq1YBtoQ-JSrLucJFESs_4RF" target="_blank" rel="noopener noreferrer">
                     View All Certificates <ExternalLink className="ml-2 h-5 w-5" />
                 </a>
             </Button>

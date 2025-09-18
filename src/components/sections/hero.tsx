@@ -10,6 +10,7 @@ export default function Hero() {
     'UI/UX Designer',
     'AI Enthusiast',
     'Problem Solver',
+    'Part Time Memer 😁',
   ];
 
   return (

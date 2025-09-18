@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
 const lines = [
-  'Initializing Hakkan v2025...',
+  'Initializing the portfolio...',
   'Loading core modules...',
   'Compiling skills matrix...',
   'Syncing project archives...',
   'Establishing secure connection...',
-  'Access granted. Welcome, User.',
+  'Welcome, User.',
 ];
 
 const TypingLine = ({
