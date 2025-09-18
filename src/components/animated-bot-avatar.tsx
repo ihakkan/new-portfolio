@@ -16,7 +16,11 @@ const IdleFace = () => (
       animate={{ scaleY: [1, 0.8, 1] }}
       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
     />
-    <div className="absolute w-4 h-1 bg-accent rounded-full" style={{ bottom: '30%', left: 'calc(50% - 8px)' }} />
+    {/* Smiling mouth using a border trick */}
+    <div 
+        className="absolute w-8 h-4 border-b-2 border-accent rounded-b-full"
+        style={{ bottom: '30%', left: 'calc(50% - 16px)' }}
+    />
   </>
 );
 

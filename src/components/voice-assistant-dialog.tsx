@@ -311,7 +311,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
         : text;
 
     return (
-        <div className="mt-4 text-muted-foreground max-w-sm text-center min-h-[4rem] flex items-center justify-center px-4">
+        <div className="mt-4 text-muted-foreground max-w-sm text-center min-h-[4rem] flex flex-col items-center justify-center px-4">
             <AnimatePresence mode="wait">
                 <motion.p
                     key={status === 'speaking' ? currentSentenceIndex : text}
@@ -323,6 +323,16 @@ export default function VoiceAssistantDialog({ setOpen }) {
                     {displayedText}
                 </motion.p>
             </AnimatePresence>
+            {status === 'idle' && (
+                 <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5, duration: 0.5 }}
+                    className="text-xs text-accent glow-sm mt-2 font-code"
+                >
+                    Tap to speak
+                </motion.p>
+            )}
         </div>
     );
 };
