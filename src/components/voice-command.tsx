@@ -75,7 +75,7 @@ export default function VoiceCommandButton() {
       <DialogContent className="sm:max-w-md bg-background/80 backdrop-blur-lg border-accent/30">
         <DialogHeader>
           <DialogTitle className="text-xl font-headline text-accent glow-sm flex items-center gap-3">
-            <Bot className="w-6 h-6" /> HakkanOS Assistant
+            <Bot className="w-6 h-6" /> Hakkan's Assistant
           </DialogTitle>
         </DialogHeader>
         {open && <VoiceAssistantDialog setOpen={setOpen} />}
