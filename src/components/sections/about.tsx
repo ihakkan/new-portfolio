@@ -87,7 +87,8 @@ export default function About() {
             </motion.div>
              <motion.div variants={itemVariants} className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-                From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with React and{' '}
+                From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with{' '}
+                <HighlightedWord className="text-primary">React</HighlightedWord> and{' '}
                 <HighlightedWord className="text-accent">
                   Next.js
                 </HighlightedWord>
