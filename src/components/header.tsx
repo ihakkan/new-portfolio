@@ -52,7 +52,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-200',
         scrolled ? 'py-2 bg-background/80 backdrop-blur-lg border-b border-border/50' : 'py-6'
       )}
     >
@@ -67,7 +67,7 @@ export default function Header() {
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
               className={cn(
-                'px-4 py-1.5 rounded-full text-sm font-medium transition-colors',
+                'px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200',
                 activeSection === link.href
                   ? 'bg-accent text-accent-foreground'
                   : 'text-muted-foreground hover:text-foreground'
