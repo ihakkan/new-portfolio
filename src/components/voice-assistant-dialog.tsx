@@ -151,7 +151,10 @@ export default function VoiceAssistantDialog({ setOpen }) {
   }, [toast, chatMode, status]);
 
   const handleAssistantResponse = useCallback(async (input: VoiceAssistantInput) => {
-      if (status === 'processing') return; // Prevent multiple requests
+      if (status === 'processing' || !input.question.trim()) {
+        setStatus('idle');
+        return; 
+      }
       
       setConversation((prev) => [...prev, { speaker: 'user', text: input.question }]);
       setStatus('processing');
@@ -203,35 +206,21 @@ export default function VoiceAssistantDialog({ setOpen }) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.continuous = true; // Listen continuously
+      recognition.continuous = false; // Listen for a single utterance
       recognition.lang = 'en-US';
-      recognition.interimResults = true; // Get interim results
-
-      let finalTranscript = '';
+      recognition.interimResults = false;
 
       recognition.onresult = (event) => {
-        // Clear the silence timeout
-        if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
-
-        let interimTranscript = '';
-        for (let i = event.resultIndex; i < event.results.length; ++i) {
-          if (event.results[i].isFinal) {
-            finalTranscript += event.results[i][0].transcript;
-          } else {
-            interimTranscript += event.results[i][0].transcript;
-          }
+        const transcript = event.results[0][0].transcript;
+        if (transcript) {
+          handleAssistantResponse({ question: transcript });
         }
-        
-        // You can display interimTranscript if you want live feedback
-        
-        // Set a timeout to stop if user pauses
-        silenceTimeoutRef.current = setTimeout(() => {
-            recognition.stop();
-        }, 500); // 0.5 second of silence
       };
 
       recognition.onerror = (event) => {
-        if (event.error !== 'aborted' && event.error !== 'no-speech') {
+        if (event.error === 'no-speech') {
+          // Do nothing, user just didn't speak
+        } else if (event.error !== 'aborted') {
           console.error('Speech recognition error:', event.error);
           toast({ title: 'Recognition Error', description: 'Could not hear you. Please try again.', variant: 'destructive' });
           setStatus('error');
@@ -239,16 +228,10 @@ export default function VoiceAssistantDialog({ setOpen }) {
       };
       
       recognition.onend = () => {
-        if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
-
+        // If we are still in listening state, it means no result was processed.
         if (status === 'listening') {
-             if (finalTranscript.trim()) {
-                handleAssistantResponse({ question: finalTranscript.trim() });
-            } else {
-                setStatus('idle');
-            }
+            setStatus('idle');
         }
-        finalTranscript = ''; // Reset for next time
       };
 
       recognitionRef.current = recognition;
@@ -281,10 +264,9 @@ export default function VoiceAssistantDialog({ setOpen }) {
 
     if (status === 'listening') {
       recognitionRef.current.stop();
-      // onend will handle status change
+      setStatus('idle');
     } else if (status === 'speaking' && audioRef.current) {
       stopSpeaking();
-      // After stopping speech, immediately start listening
       setTimeout(() => {
           recognitionRef.current.start();
           setStatus('listening');
@@ -451,7 +433,5 @@ export default function VoiceAssistantDialog({ setOpen }) {
     </div>
   );
 }
-
-    
 
     
