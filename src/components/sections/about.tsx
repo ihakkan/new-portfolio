@@ -8,18 +8,39 @@ import { LANGUAGES } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+    },
+  },
+};
+
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useOnScreen(ref);
 
   return (
     <section id="about" className="py-24 sm:py-32">
-      <div
+      <motion.div
         ref={ref}
-        className={cn(
-          'section-container transition-all duration-700 ease-in-out',
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        )}
+        className="section-container"
+        initial="hidden"
+        animate={isVisible ? 'visible' : 'hidden'}
+        variants={containerVariants}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
           <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto lg:mx-0">
@@ -39,28 +60,32 @@ export default function About() {
               animate={{ rotate: 360 }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
             ></motion.div>
-             <Image
-                src="https://picsum.photos/seed/42/400/400"
-                alt="Hakkan Parbej Shah"
-                width={400}
-                height={400}
-                data-ai-hint="portrait man"
-                className="rounded-full object-cover border-4 border-accent/80 p-1 relative z-10"
-             />
+             <motion.div variants={itemVariants}>
+                <Image
+                    src="https://picsum.photos/seed/42/400/400"
+                    alt="Hakkan Parbej Shah"
+                    width={400}
+                    height={400}
+                    data-ai-hint="portrait man"
+                    className="rounded-full object-cover border-4 border-accent/80 p-1 relative z-10"
+                />
+             </motion.div>
           </div>
           <div className="lg:col-span-2 space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-headline font-bold">
+            <motion.h2 variants={itemVariants} className="text-3xl sm:text-4xl font-headline font-bold">
               <span className="text-accent glow-sm">01.</span> About Me
-            </h2>
-            <div className="text-muted-foreground space-y-4 text-base md:text-lg">
+            </motion.h2>
+            <motion.div variants={itemVariants} className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
                 Hello there! I'm a digital craftsman and full-stack developer on a quest to build things for the web that feel like magic. My journey into code wasn't just a career choice; it was the answer to a lifelong curiosity about how the digital world works. Now, I channel that passion into building beautiful, scalable, and seriously secure applications.
               </p>
+            </motion.div>
+             <motion.div variants={itemVariants} className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
                 From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with React and Next.js, my happy place is in turning chaotic problems into clean, elegant code. I speak the languages of data structures, algorithms, and databases, but my real specialty is translating human ideas into intuitive, impactful digital experiences. I'm currently leveling up my skills by diving headfirst into the world of AI, using tools like Gemini to build the intelligent web of tomorrow.
               </p>
-            </div>
-            <div className="space-y-4">
+            </motion.div>
+            <motion.div variants={itemVariants} className="space-y-4">
               <h3 className="font-headline text-xl text-foreground">Languages I Speak</h3>
               <div className="flex flex-wrap gap-4">
                 {LANGUAGES.map((lang) => (
@@ -70,10 +95,10 @@ export default function About() {
                   </Badge>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
