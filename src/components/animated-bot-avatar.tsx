@@ -8,19 +8,32 @@ const IdleFace = () => (
       className="absolute w-2 h-4 bg-accent rounded-full"
       style={{ left: '35%', top: '40%' }}
       animate={{ scaleY: [1, 0.8, 1] }}
-      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
     />
     <motion.div
       className="absolute w-2 h-4 bg-accent rounded-full"
       style={{ right: '35%', top: '40%' }}
       animate={{ scaleY: [1, 0.8, 1] }}
-      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
     />
-    {/* Smiling mouth using a border trick */}
-    <div 
-        className="absolute w-8 h-4 border-b-2 border-accent rounded-b-full"
-        style={{ bottom: '30%', left: 'calc(50% - 16px)' }}
-    />
+    <motion.svg
+      className="absolute"
+      width="32"
+      height="12"
+      viewBox="0 0 32 12"
+      style={{ bottom: '30%', left: 'calc(50% - 16px)' }}
+      initial={{ pathLength: 0.5, pathOffset: 0.25 }}
+      animate={{ pathLength: [0.6, 0.5, 0.6], y: [0, -1, 0] }}
+      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <path
+        d="M 4 6 C 8 10, 24 10, 28 6"
+        stroke="hsl(var(--accent))"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </motion.svg>
   </>
 );
 

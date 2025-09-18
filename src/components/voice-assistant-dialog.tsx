@@ -213,7 +213,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.continuous = false; // Listen for a single utterance
+      recognition.continuous = false;
       recognition.lang = 'en-US';
       recognition.interimResults = false;
 
@@ -226,16 +226,18 @@ export default function VoiceAssistantDialog({ setOpen }) {
 
       recognition.onerror = (event) => {
         if (event.error === 'no-speech') {
-          // Do nothing, user just didn't speak
+          // User didn't speak, just return to idle
         } else if (event.error !== 'aborted') {
           console.error('Speech recognition error:', event.error);
           toast({ title: 'Recognition Error', description: 'Could not hear you. Please try again.', variant: 'destructive' });
           setStatus('error');
         }
+        // In any error case, transition back to idle
+        setStatus('idle');
       };
       
       recognition.onend = () => {
-        // If we are still in listening state, it means no result was processed.
+        // Recognition ends, so we should be idle unless we're already processing.
         if (status === 'listening') {
             setStatus('idle');
         }
@@ -267,16 +269,16 @@ export default function VoiceAssistantDialog({ setOpen }) {
       toast({ title: 'Not Supported', description: 'Voice recognition is not supported in your browser.', variant: 'destructive' });
       return;
     }
-
+  
     if (status === 'listening') {
       recognitionRef.current.stop();
       setStatus('idle');
-    } else if (status === 'speaking' && audioRef.current) {
+    } else if (status === 'speaking') {
       stopSpeaking();
       setTimeout(() => {
-          recognitionRef.current.start();
-          setStatus('listening');
-      }, 100);
+        recognitionRef.current?.start();
+        setStatus('listening');
+      }, 150); // Small delay to prevent immediate re-trigger
     } else if (status === 'idle' || status === 'error') {
       recognitionRef.current.start();
       setStatus('listening');
@@ -330,7 +332,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
                     transition={{ delay: 0.5, duration: 0.5 }}
                     className="text-xs text-accent glow-sm mt-2 font-code"
                 >
-                    Tap to speak
+                    Tap the robot to speak
                 </motion.p>
             )}
         </div>
