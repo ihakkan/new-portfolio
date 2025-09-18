@@ -6,7 +6,8 @@ import { Mic, LoaderCircle, BrainCircuit, User, Send, MessageSquare, Voicemail }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { voiceAssistant, VoiceAssistantInput, VoiceAssistantOutput } from '@/ai/flows/voice-command-navigation';
+import { voiceAssistant } from '@/ai/flows/voice-command-navigation';
+import type { VoiceAssistantInput, VoiceAssistantOutput } from '@/ai/types/voice-assistant';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -433,5 +434,3 @@ export default function VoiceAssistantDialog({ setOpen }) {
     </div>
   );
 }
-
-    

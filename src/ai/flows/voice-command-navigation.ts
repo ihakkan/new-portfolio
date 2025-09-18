@@ -6,29 +6,13 @@
  * It allows users to ask questions about Hakkan Parbej Shah and his portfolio.
  * The flow uses a Genkit prompt to interpret the question and generate a helpful answer.
  *
- * @interface VoiceAssistantInput - The input type for the voiceAssistant function, containing the user's question.
- * @interface VoiceAssistantOutput - The output type for the voiceAssistant function, containing the assistant's answer.
  * @function voiceAssistant - A function that processes the question and returns an answer.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'zod';
 import { SKILL_CATEGORIES, PROJECTS, EDUCATION, CERTIFICATIONS } from '@/lib/data';
-
-const VoiceAssistantInputSchema = z.object({
-  question: z.string().describe('The question asked by the user.'),
-});
-export type VoiceAssistantInput = z.infer<typeof VoiceAssistantInputSchema>;
-
-const VoiceAssistantOutputSchema = z.object({
-  answer: z
-    .string()
-    .describe(
-      'The helpful and professional answer to the user\'s question, in the persona of an assistant for Hakkan Parbej Shah.'
-    ),
-    targetSection: z.string().optional().describe('If the user asks to navigate, this is the target section ID. e.g., "projects", "skills", "resume", "contact".')
-});
-export type VoiceAssistantOutput = z.infer<typeof VoiceAssistantOutputSchema>;
+import type { VoiceAssistantInput, VoiceAssistantOutput } from '@/ai/types/voice-assistant';
+import { VoiceAssistantInputSchema, VoiceAssistantOutputSchema } from '@/ai/types/voice-assistant';
 
 export async function voiceAssistant(input: VoiceAssistantInput): Promise<VoiceAssistantOutput> {
   return voiceAssistantFlow(input);

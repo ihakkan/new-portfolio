@@ -4,24 +4,12 @@
  * @fileOverview A flow for converting text to speech using Google's TTS model.
  *
  * - textToSpeech - A function that takes text and returns a data URI for the audio.
- * - TextToSpeechInput - The input type for the textToSpeech function.
- * - TextToSpeechOutput - The return type for the textToSpeech function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
 import wav from 'wav';
-
-const TextToSpeechInputSchema = z.object({
-  text: z.string().describe('The text to be converted to speech.'),
-});
-export type TextToSpeechInput = z.infer<typeof TextToSpeechInputSchema>;
-
-const TextToSpeechOutputSchema = z.object({
-  audioDataUri: z.string().describe('The generated audio as a base64-encoded data URI.'),
-  error: z.string().optional().describe('An error message if audio generation failed.'),
-});
-export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;
+import type { TextToSpeechInput, TextToSpeechOutput } from '@/ai/types/text-to-speech';
+import { TextToSpeechInputSchema, TextToSpeechOutputSchema } from '@/ai/types/text-to-speech';
 
 export async function textToSpeech(input: TextToSpeechInput): Promise<TextToSpeechOutput> {
   return textToSpeechFlow(input);
