@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Mail, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages, CodeXml, Combine, Wand, Star, Brush, Component, CircleDot, GitBranch, Cloudy, Bot, Brain, DatabaseZap, Workflow, PenTool, CheckCircle, Search, Wind, Zap, Share2 } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
 export const NAV_LINKS = [
@@ -37,47 +37,115 @@ export const SKILL_CATEGORIES = [
   {
     title: 'Frontend',
     icon: Code,
-    skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'ShadCN UI'],
+    skills: [
+      { name: 'HTML5', icon: CodeXml },
+      { name: 'CSS3', icon: Brush },
+      { name: 'JavaScript (ES6+)', icon: Code },
+      { name: 'TypeScript', icon: Code },
+      { name: 'React', icon: Code },
+      { name: 'Next.js', icon: Code },
+      { name: 'Tailwind CSS', icon: Wind },
+      { name: 'Framer Motion', icon: Zap },
+      { name: 'ShadCN UI', icon: Component },
+    ],
   },
   {
     title: 'Backend',
     icon: Server,
-    skills: ['Node.js', 'Express.js', 'Next.js', 'Python', 'Flask', 'Genkit'],
+    skills: [
+        { name: 'Node.js', icon: Server },
+        { name: 'Express.js', icon: Server },
+        { name: 'Next.js', icon: Server },
+        { name: 'Python', icon: Code },
+        { name: 'Flask', icon: Server },
+        { name: 'Genkit', icon: Bot },
+    ],
   },
   {
     title: 'Database & APIs',
     icon: Database,
-    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase', 'Supabase', 'Redis', 'REST APIs', 'GraphQL'],
+    skills: [
+        { name: 'MongoDB', icon: Database },
+        { name: 'PostgreSQL', icon: Database },
+        { name: 'MySQL', icon: Database },
+        { name: 'Firebase', icon: Cloudy },
+        { name: 'Supabase', icon: Cloudy },
+        { name: 'Redis', icon: DatabaseZap },
+        { name: 'REST APIs', icon: Share2 },
+        { name: 'GraphQL', icon: Share2 },
+    ],
   },
   {
     title: 'Programming',
     icon: Puzzle,
-    skills: ['Java', 'C', 'Python', 'Data Structures & Algorithms', 'Object-Oriented Programming (OOP)'],
+    skills: [
+        { name: 'Java', icon: Code },
+        { name: 'C', icon: Code },
+        { name: 'Python', icon: Code },
+        { name: 'Data Structures & Algorithms', icon: GitBranch },
+        { name: 'Object-Oriented Programming (OOP)', icon: CircleDot },
+    ],
   },
   {
     title: 'AI/ML',
     icon: BrainCircuit,
-    skills: ['Gemini', 'OpenAI', 'LangChain', 'Hugging Face', 'ML Concepts (LLM)'],
+    skills: [
+        { name: 'Gemini', icon: Bot },
+        { name: 'OpenAI', icon: Bot },
+        { name: 'LangChain', icon: Share2 },
+        { name: 'Hugging Face', icon: Bot },
+        { name: 'ML Concepts (LLM)', icon: Brain },
+    ],
   },
   {
     title: 'Development Practices',
     icon: Wrench,
-    skills: ['Agile Development', 'CI/CD', 'Documentation', 'Testing', 'Scalability', 'Security'],
+    skills: [
+        { name: 'Agile Development', icon: Workflow },
+        { name: 'CI/CD', icon: Workflow },
+        { name: 'Documentation', icon: PenTool },
+        { name: 'Testing', icon: CheckCircle },
+        { name: 'Scalability', icon: Zap },
+        { name: 'Security', icon: CheckCircle },
+    ],
   },
   {
     title: 'Tools & Platforms',
     icon: Terminal,
-    skills: ['Git', 'GitHub', 'Docker', 'VS Code', 'Postman', 'Figma', 'Vercel', 'Netlify', 'Render'],
+    skills: [
+        { name: 'Git', icon: GitBranch },
+        { name: 'GitHub', icon: Github },
+        { name: 'Docker', icon: Component },
+        { name: 'VS Code', icon: Code },
+        { name: 'Postman', icon: Search },
+        { name: 'Figma', icon: Brush },
+        { name: 'Vercel', icon: Cloudy },
+        { name: 'Netlify', icon: Cloudy },
+        { name: 'Render', icon: Cloudy },
+    ],
   },
    {
     title: 'Microsoft Technologies',
     icon: Mic,
-    skills: ['MS-Excel', 'MS-Word', 'MS-PowerPoint', 'Power BI', 'MS-Azure'],
+    skills: [
+        { name: 'MS-Excel', icon: Code },
+        { name: 'MS-Word', icon: Code },
+        { name: 'MS-PowerPoint', icon: Code },
+        { name: 'Power BI', icon: Database },
+        { name: 'MS-Azure', icon: Cloudy },
+    ],
   },
   {
     title: 'Soft Skills',
     icon: Users,
-    skills: ['Problem Solving', 'Fast Learner', 'Critical Thinking', 'Communication', 'Team Collaboration', 'Agile Mindset'],
+    skills: [
+        { name: 'Problem Solving', icon: Puzzle },
+        { name: 'Fast Learner', icon: Brain },
+        { name: 'Critical Thinking', icon: BrainCircuit },
+        { name: 'Communication', icon: Mic },
+        { name: 'Team Collaboration', icon: Users },
+        { name: 'Agile Mindset', icon: Workflow },
+    ],
   },
 ];
 

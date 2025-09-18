@@ -72,11 +72,12 @@ export default function Skills() {
                   <div className="flex flex-wrap gap-3 p-4">
                     {category.skills.map((skill) => (
                       <Badge
-                        key={skill}
+                        key={skill.name}
                         variant="outline"
-                        className="text-base font-code border-primary/50 text-primary-foreground bg-primary/20 px-4 py-2"
+                        className="flex items-center gap-2 text-base font-code border-primary/50 text-primary-foreground bg-primary/20 px-4 py-2"
                       >
-                        {skill}
+                        <skill.icon className="h-4 w-4" />
+                        {skill.name}
                       </Badge>
                     ))}
                   </div>
