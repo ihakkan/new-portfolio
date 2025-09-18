@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { LANGUAGES } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
+import { HighlightedWord } from '@/components/highlighted-word';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,12 +78,24 @@ export default function About() {
             </motion.h2>
             <motion.div variants={itemVariants} className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-                Hello there! I'm a digital craftsman and full-stack developer on a quest to build things for the web that feel like magic. My journey into code wasn't just a career choice; it was the answer to a lifelong curiosity about how the digital world works. Now, I channel that passion into building beautiful, scalable, and seriously secure applications.
+                Hello there! I'm a digital craftsman and{' '}
+                <HighlightedWord className="text-primary">
+                  full-stack developer
+                </HighlightedWord>{' '}
+                on a quest to build things for the web that feel like magic. My journey into code wasn't just a career choice; it was the answer to a lifelong curiosity about how the digital world works. Now, I channel that passion into building beautiful, scalable, and seriously secure applications.
               </p>
             </motion.div>
              <motion.div variants={itemVariants} className="text-muted-foreground space-y-4 text-base md:text-lg">
               <p>
-                From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with React and Next.js, my happy place is in turning chaotic problems into clean, elegant code. I speak the languages of data structures, algorithms, and databases, but my real specialty is translating human ideas into intuitive, impactful digital experiences. I'm currently leveling up my skills by diving headfirst into the world of AI, using tools like Gemini to build the intelligent web of tomorrow.
+                From conjuring powerful backends with Node.js and Python to painting pixel-perfect frontends with React and{' '}
+                <HighlightedWord className="text-accent">
+                  Next.js
+                </HighlightedWord>
+                , my happy place is in turning chaotic problems into clean, elegant code. I speak the languages of data structures, algorithms, and databases, but my real specialty is translating human ideas into intuitive, impactful digital experiences. I'm currently leveling up my skills by diving headfirst into the world of{' '}
+                <HighlightedWord className="text-chart-2">
+                  AI
+                </HighlightedWord>
+                , using tools like Gemini to build the intelligent web of tomorrow.
               </p>
             </motion.div>
             <motion.div variants={itemVariants} className="space-y-4">
