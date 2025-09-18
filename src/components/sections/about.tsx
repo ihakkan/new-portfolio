@@ -4,8 +4,6 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { DownloadCloud } from 'lucide-react';
 import { LANGUAGES } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
@@ -24,7 +22,7 @@ export default function About() {
         )}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-          <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto row-start-1 lg:row-start-auto lg:col-start-3">
+          <div className="relative h-64 w-64 lg:h-80 lg:w-80 mx-auto lg:mx-0">
             <motion.div
               className="absolute inset-0 bg-primary/20 rounded-full blur-2xl"
               animate={{
