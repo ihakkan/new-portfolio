@@ -6,6 +6,8 @@ export const ai = genkit({
       // Specify API version for stability
       apiVersion: 'v1beta',
   })],
-  // Use gemini-2.5-flash for faster responses
-  model: 'googleai/gemini-2.5-flash',
+  // Use gemini-2.5-flash-preview for faster responses
+  model: 'googleai/gemini-2.5-flash-preview',
 });
+
+    

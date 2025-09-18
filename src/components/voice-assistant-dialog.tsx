@@ -227,7 +227,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
         // Set a timeout to stop if user pauses
         silenceTimeoutRef.current = setTimeout(() => {
             recognition.stop();
-        }, 1000); // 1 second of silence
+        }, 500); // 0.5 second of silence
       };
 
       recognition.onerror = (event) => {
@@ -451,5 +451,7 @@ export default function VoiceAssistantDialog({ setOpen }) {
     </div>
   );
 }
+
+    
 
     
