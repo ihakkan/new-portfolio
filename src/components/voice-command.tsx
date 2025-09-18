@@ -1,7 +1,7 @@
 'use client';
 // @ts-nocheck
 import { useState, useEffect } from 'react';
-import { Mic, Bot } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Tooltip,
@@ -14,7 +14,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import VoiceAssistantDialog from './voice-assistant-dialog';
 
@@ -38,7 +37,7 @@ export default function VoiceCommandButton() {
               aria-label="Use voice command"
               disabled
             >
-              <Mic className="w-5 h-5" />
+              <Bot className="w-5 h-5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
@@ -59,16 +58,16 @@ export default function VoiceCommandButton() {
                 variant="ghost"
                 size="icon"
                 className="text-muted-foreground hover:text-accent hover:bg-accent/10 relative group"
-                aria-label="Use voice command"
+                aria-label="Open voice assistant"
               >
-                <Mic className="w-5 h-5 transition-transform group-hover:scale-110" />
+                <Bot className="w-5 h-5 transition-transform group-hover:scale-110" />
                 <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-accent animate-ping group-hover:animate-none"></span>
                  <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-accent"></span>
               </Button>
             </DialogTrigger>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Ask a question</p>
+            <p>Ask Assistant</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
