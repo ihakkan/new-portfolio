@@ -61,10 +61,13 @@ export default function Projects() {
                 initial="hidden"
                 animate={isVisible ? 'visible' : 'hidden'}
                 variants={cardVariants}
+                whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                className="group h-full"
               >
                 <Card
-                  className="bg-card/50 backdrop-blur-sm border-border/50 overflow-hidden group transition-all duration-300 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10 hover:-translate-y-2 h-full flex flex-col"
+                  className="bg-card/50 backdrop-blur-sm border-border/50 overflow-hidden transition-all duration-300 group-hover:border-accent/50 h-full flex flex-col relative"
                 >
+                  <div className="absolute inset-0 border-2 border-transparent group-hover:border-accent/50 rounded-lg transition-all duration-300 pointer-events-none -z-10 group-hover:shadow-2xl group-hover:shadow-accent/20"></div>
                   <CardHeader className="p-0">
                     <div className="relative h-48 w-full overflow-hidden">
                       <Image
