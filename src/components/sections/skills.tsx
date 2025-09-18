@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
@@ -28,6 +28,7 @@ const categoryVariants = {
 export default function Skills() {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useOnScreen(ref);
+  const [openItem, setOpenItem] = useState('item-0');
 
   return (
     <section id="skills" className="py-24 sm:py-32">
@@ -49,9 +50,9 @@ export default function Skills() {
 
         <Accordion
           type="single"
-          collapsible
           className="w-full max-w-4xl mx-auto"
-          defaultValue="item-0"
+          value={openItem}
+          onValueChange={setOpenItem}
         >
           {SKILL_CATEGORIES.map((category, index) => (
             <motion.div
@@ -62,7 +63,10 @@ export default function Skills() {
               variants={categoryVariants}
             >
               <AccordionItem value={`item-${index}`} className="border-b-border/50">
-                <AccordionTrigger className="text-lg font-headline text-foreground hover:no-underline hover:text-accent transition-colors py-6">
+                <AccordionTrigger
+                  onMouseEnter={() => setOpenItem(`item-${index}`)}
+                  className="text-lg font-headline text-foreground hover:no-underline hover:text-accent transition-colors py-6"
+                >
                   <div className="flex items-center gap-4">
                     <category.icon className="w-6 h-6 text-accent" />
                     {category.title}
