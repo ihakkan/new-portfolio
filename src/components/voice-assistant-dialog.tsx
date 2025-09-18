@@ -32,6 +32,13 @@ const splitIntoSentences = (text) => {
     return text.match(/[^.!?]+[.!?]*/g) || [text];
 };
 
+const SUGGESTED_QUESTIONS = [
+  "What are Hakkan's main skills?",
+  "Tell me about his projects.",
+  "What is his educational background?",
+  "How can I contact him?",
+];
+
 export default function VoiceAssistantDialog({ setOpen }) {
   const [status, setStatus] = useState<Status>('idle');
   const [conversation, setConversation] = useState<ConversationTurn[]>([]);
@@ -42,7 +49,6 @@ export default function VoiceAssistantDialog({ setOpen }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
-  const silenceTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     try {
@@ -250,7 +256,6 @@ export default function VoiceAssistantDialog({ setOpen }) {
       if(audioRef.current) {
         audioRef.current.pause();
       }
-      if (silenceTimeoutRef.current) clearTimeout(silenceTimeoutRef.current);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -322,6 +327,8 @@ export default function VoiceAssistantDialog({ setOpen }) {
     );
 };
 
+  const isChatEmpty = conversation.length <= 1;
+
   return (
     <div className="flex flex-col h-[70vh] sm:h-[60vh] max-h-[600px] sm:max-h-[500px]">
       <div className="flex items-center justify-center gap-4 pb-4 border-b border-border/50">
@@ -356,56 +363,77 @@ export default function VoiceAssistantDialog({ setOpen }) {
             />
           </div>
         ) : (
-          <ScrollArea className="flex-grow p-4 -mx-4 h-0" ref={scrollAreaRef}>
-            <div className="space-y-6">
-              {conversation.map((turn, index) => (
-                <div
-                  key={index}
-                  className={cn(
-                    'flex items-start gap-3',
-                    turn.speaker === 'user' ? 'justify-end' : 'justify-start'
-                  )}
-                >
-                  {turn.speaker === 'assistant' && (
-                    <Avatar className="w-8 h-8 border-2 border-accent">
-                        <AvatarFallback className="bg-accent/20">
-                            <BrainCircuit className="w-5 h-5 text-accent"/>
-                        </AvatarFallback>
-                    </Avatar>
-                  )}
+          <>
+            <ScrollArea className="flex-grow p-4 -mx-4 h-0" ref={scrollAreaRef}>
+              <div className="space-y-6">
+                {conversation.map((turn, index) => (
                   <div
+                    key={index}
                     className={cn(
-                      'max-w-[80%] rounded-xl px-4 py-2.5 text-sm',
-                      turn.speaker === 'user'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-secondary text-secondary-foreground'
+                      'flex items-start gap-3',
+                      turn.speaker === 'user' ? 'justify-end' : 'justify-start'
                     )}
                   >
-                    <p>{turn.text}</p>
-                  </div>
-                   {turn.speaker === 'user' && (
-                    <Avatar className="w-8 h-8 border-2 border-primary">
-                        <AvatarFallback className="bg-primary/20">
-                            <User className="w-5 h-5 text-primary"/>
-                        </AvatarFallback>
-                    </Avatar>
-                  )}
-                </div>
-              ))}
-               {status === 'processing' && (
-                 <div className="flex items-start gap-3 justify-start">
-                    <Avatar className="w-8 h-8 border-2 border-accent">
-                        <AvatarFallback className="bg-accent/20">
-                            <BrainCircuit className="w-5 h-5 text-accent"/>
-                        </AvatarFallback>
-                    </Avatar>
-                    <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-sm bg-secondary text-secondary-foreground">
-                        <LoaderCircle className="w-5 h-5 animate-spin"/>
+                    {turn.speaker === 'assistant' && (
+                      <Avatar className="w-8 h-8 border-2 border-accent">
+                          <AvatarFallback className="bg-accent/20">
+                              <BrainCircuit className="w-5 h-5 text-accent"/>
+                          </AvatarFallback>
+                      </Avatar>
+                    )}
+                    <div
+                      className={cn(
+                        'max-w-[80%] rounded-xl px-4 py-2.5 text-sm',
+                        turn.speaker === 'user'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-secondary text-secondary-foreground'
+                      )}
+                    >
+                      <p>{turn.text}</p>
                     </div>
+                     {turn.speaker === 'user' && (
+                      <Avatar className="w-8 h-8 border-2 border-primary">
+                          <AvatarFallback className="bg-primary/20">
+                              <User className="w-5 h-5 text-primary"/>
+                          </AvatarFallback>
+                      </Avatar>
+                    )}
+                  </div>
+                ))}
+                 {status === 'processing' && (
+                   <div className="flex items-start gap-3 justify-start">
+                      <Avatar className="w-8 h-8 border-2 border-accent">
+                          <AvatarFallback className="bg-accent/20">
+                              <BrainCircuit className="w-5 h-5 text-accent"/>
+                          </AvatarFallback>
+                      </Avatar>
+                      <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-sm bg-secondary text-secondary-foreground">
+                          <LoaderCircle className="w-5 h-5 animate-spin"/>
+                      </div>
+                  </div>
+                )}
+              </div>
+            </ScrollArea>
+            {isChatEmpty && (
+              <div className="pt-4 px-2">
+                <p className="text-xs text-muted-foreground mb-2 text-center">Or try a suggestion:</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {SUGGESTED_QUESTIONS.map(q => (
+                    <Button 
+                      key={q}
+                      variant="outline"
+                      size="sm"
+                      className="text-xs h-auto py-1.5 text-accent border-accent/30 hover:bg-accent/10 hover:text-accent"
+                      onClick={() => handleAssistantResponse({ question: q })}
+                      disabled={status !== 'idle'}
+                    >
+                      {q}
+                    </Button>
+                  ))}
                 </div>
-              )}
-            </div>
-          </ScrollArea>
+              </div>
+            )}
+          </>
         )}
         
         {chatMode === 'text' && (
