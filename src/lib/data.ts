@@ -158,7 +158,7 @@ export const PROJECTS = [
     tags: ['Next.js', 'MongoDB', 'Tailwind CSS', 'Genkit', 'TypeScript', 'Zod'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-confess-code')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-confess-code')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://concode.vercel.app/',
     repoUrl: '#',
   },
   {
@@ -168,7 +168,7 @@ export const PROJECTS = [
     tags: ['Python', 'TensorFlow', 'React', 'Flask', 'Deep Learning'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-verify-ai')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-verify-ai')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://verifyai-nine.vercel.app/',
     repoUrl: '#',
   },
   {
@@ -178,7 +178,7 @@ export const PROJECTS = [
     tags: ['GenAI', 'Next.js', 'Firebase', 'Framer Motion'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-alu-chat')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-alu-chat')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://aluchat.netlify.app/',
     repoUrl: '#',
   },
     {
@@ -188,7 +188,7 @@ export const PROJECTS = [
     tags: ['React Native', 'Firebase', 'Node.js', 'Express.js'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-meme-mate')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-meme-mate')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://mememate.netlify.app/',
     repoUrl: '#',
   },
   {
@@ -198,7 +198,17 @@ export const PROJECTS = [
     tags: ['Python', 'Flask', 'HTML/CSS', 'JavaScript'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-reel-xtract')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-reel-xtract')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://hakkanshah.github.io/ReelXtract/',
+    repoUrl: '#',
+  },
+  {
+    title: 'BuildMyCV',
+    description: 'A streamlined tool to generate professional-looking CVs from user-provided information in minutes.',
+    longDescription: 'BuildMyCV simplifies the resume-building process. Users can input their professional, educational, and personal details, and the application formats them into a clean, modern, and downloadable CV, ready for job applications.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    imageUrl: PlaceHolderImages.find(p => p.id === 'project-build-cv')?.imageUrl || '',
+    imageHint: PlaceHolderImages.find(p => p.id === 'project-build-cv')?.imageHint || '',
+    demoUrl: 'https://cvbanao.netlify.app/',
     repoUrl: '#',
   },
   {
@@ -208,7 +218,7 @@ export const PROJECTS = [
     tags: ['Next.js', 'GenAI', 'Tailwind CSS', 'GraphQL'],
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-1')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-1')?.imageHint || '',
-    demoUrl: '#',
+    demoUrl: 'https://jhatugame.vercel.app/',
     repoUrl: '#',
   },
 ];

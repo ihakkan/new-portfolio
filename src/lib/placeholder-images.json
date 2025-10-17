@@ -3,25 +3,25 @@
     {
       "id": "project-1",
       "description": "A screenshot of a futuristic user interface for a web application.",
-      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1720962158883-b0f2021fb51e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmdXR1cmlzdGljJTIwdWl8ZW58MHx8fHwxNzYwNzM0NjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "futuristic ui"
     },
     {
       "id": "project-2",
       "description": "A data visualization dashboard with glowing charts and graphs.",
-      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkYXRhJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc2MDczMTE3OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "data dashboard"
     },
     {
       "id": "project-3",
       "description": "An abstract representation of a neural network or AI brain.",
-      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1717501219716-b93a67d2f7b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhaSUyMG5ldHdvcmt8ZW58MHx8fHwxNzYwNzQwMDA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ai network"
     },
     {
       "id": "project-confess-code",
       "description": "A stylized image of anonymous masks and code.",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1562813733-b31f71025d54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbm9ueW1vdXMlMjBjb2RlfGVufDB8fHx8MTc2MDc0MDAwNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "anonymous code"
     },
     {
@@ -33,7 +33,7 @@
     {
       "id": "project-alu-chat",
       "description": "An image showing two contrasting chatbot faces, one friendly and one angry.",
-      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1590030535521-e69873a44ee0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGF0Ym90JTIwZmFjZXN8ZW58MHx8fHwxNzYwNzQwMDA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chatbot faces"
     },
     {
@@ -45,8 +45,14 @@
     {
       "id": "project-reel-xtract",
       "description": "A smartphone screen showing a video reel with a download icon.",
-      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1670992827390-edab13e5adea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx2aWRlbyUyMGRvd25sb2FkfGVufDB8fHx8MTc2MDc0MDAwNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "video download"
+    },
+    {
+      "id": "project-build-cv",
+      "description": "An image of a modern, professional resume layout.",
+      "imageUrl": "https://images.unsplash.com/photo-1659353588156-60841623ae2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyZXN1bWUlMjBidWlsZGVyfGVufDB8fHx8MTc2MDc0MDAwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume builder"
     }
   ]
 }
