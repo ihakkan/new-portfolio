@@ -64,7 +64,7 @@ export default function About() {
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
             ></motion.div>
              <Image
-                src="https://www.github.com/HakkanShah.png"
+                src="https://github.com/HakkanShah.png"
                 alt="Hakkan Parbej Shah"
                 width={400}
                 height={400}
