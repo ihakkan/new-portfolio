@@ -1,3 +1,4 @@
+
 import { Github, Linkedin, Twitter, Mail, Code, Database, Server, Terminal, BrainCircuit, Mic, Puzzle, Users, Wrench, Languages, CodeXml, Combine, Wand, Star, Brush, Component, CircleDot, GitBranch, Cloudy, Bot, Brain, DatabaseZap, Workflow, PenTool, CheckCircle, Search, Wind, Zap, Share2 } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -159,7 +160,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-confess-code')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-confess-code')?.imageHint || '',
     demoUrl: 'https://concode.vercel.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/ConfessCode',
   },
   {
     title: 'VerifyAI',
@@ -169,7 +170,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-verify-ai')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-verify-ai')?.imageHint || '',
     demoUrl: 'https://verifyai-nine.vercel.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/VerifyAI',
   },
   {
     title: 'AluChat',
@@ -179,7 +180,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-alu-chat')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-alu-chat')?.imageHint || '',
     demoUrl: 'https://aluchat.netlify.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/AluChat',
   },
     {
     title: 'MemeMate',
@@ -189,7 +190,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-meme-mate')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-meme-mate')?.imageHint || '',
     demoUrl: 'https://mememate.netlify.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/MemeMate',
   },
   {
     title: 'ReelXtract',
@@ -199,7 +200,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-reel-xtract')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-reel-xtract')?.imageHint || '',
     demoUrl: 'https://hakkanshah.github.io/ReelXtract/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/ReelXtract',
   },
   {
     title: 'BuildMyCV',
@@ -209,7 +210,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-build-cv')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-build-cv')?.imageHint || '',
     demoUrl: 'https://cvbanao.netlify.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/BuildMyCV',
   },
   {
     title: 'Project Alpha',
@@ -219,7 +220,7 @@ export const PROJECTS = [
     imageUrl: PlaceHolderImages.find(p => p.id === 'project-1')?.imageUrl || '',
     imageHint: PlaceHolderImages.find(p => p.id === 'project-1')?.imageHint || '',
     demoUrl: 'https://jhatugame.vercel.app/',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/HakkanShah/Hit-The-Jhatu',
   },
 ];
 
