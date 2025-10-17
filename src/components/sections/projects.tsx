@@ -93,17 +93,10 @@ const ProjectCard = ({ project, onViewDetails, custom }: { project: Project, onV
       >
         <div className="absolute inset-0 border-2 border-transparent group-hover:border-accent/50 rounded-lg transition-all duration-300 pointer-events-none -z-10 group-hover:shadow-2xl group-hover:shadow-accent/20"></div>
         <CardHeader className="p-0">
-          <div className="relative h-48 w-full overflow-hidden" style={{ transform: "translateZ(50px)" }}>
-            <Image
-              src={project.imageUrl}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
-              data-ai-hint={project.imageHint}
-            />
+          <div className="relative h-48 w-full overflow-hidden flex items-center justify-center p-4" style={{ transform: "translateZ(50px)" }}>
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-              <div className="absolute top-4 right-4">
+            <h3 className="text-2xl font-headline font-bold text-center text-foreground z-10 glow-primary">{project.title}</h3>
+            <div className="absolute top-4 right-4">
               <Link href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
                 <Badge variant="secondary" className="bg-accent/80 text-accent-foreground backdrop-blur-sm hover:bg-accent transition-colors">
                   <ExternalLink className="w-3 h-3 mr-1.5" />
